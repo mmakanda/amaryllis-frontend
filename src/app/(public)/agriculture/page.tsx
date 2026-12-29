@@ -1,3 +1,4 @@
+import { Photo } from "@/components/sections/home-design";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Leaf, Droplets, BarChart3, Smartphone, Satellite, Users } from "lucide-react";
@@ -15,13 +16,13 @@ const SERVICES = [
   { icon: Smartphone, title: "Mudhumeni Precision Farming App", desc: "AI-powered mobile platform for crop health monitoring, disease detection, irrigation scheduling, and yield forecasting — built specifically for Zimbabwean farming conditions." },
   { icon: Satellite, title: "Remote Crop Monitoring", desc: "Satellite and drone-based field analysis delivering NDVI maps, canopy cover assessments, and early stress detection at scale." },
   { icon: Droplets, title: "Smart Irrigation Systems", desc: "Sensor-driven irrigation management that saves up to 40% of water usage while maintaining optimal soil moisture for maximum yield." },
-  { icon: BarChart3, title: "Yield Prediction & Analytics", desc: "Machine learning models trained on local agro-climatic data provide seasonal yield forecasts with 85%+ accuracy." },
+  { icon: BarChart3, title: "Yield Prediction & Analytics", desc: "Machine learning models trained on local agro-climatic data provide seasonal yield forecasts for decision support." },
   { icon: Leaf, title: "Soil Analysis & Advisory", desc: "Comprehensive soil testing paired with AI recommendations for fertiliser scheduling, crop rotation, and soil health improvement." },
   { icon: Users, title: "Farmer Training & Support", desc: "On-site and digital training programs ensuring farmers and extension officers can maximise the value of every tool we deploy." },
 ];
 
 const AI_CASES = [
-  { problem: "Farmers lack timely disease alerts", solution: "Mudhumeni's computer-vision model identifies 40+ crop diseases from phone photos", outcome: "Up to 60% reduction in crop loss from late detection" },
+  { problem: "Farmers lack timely disease alerts", solution: "Mudhumeni's computer-vision model identifies 40+ crop diseases from phone photos", outcome: "Supports early identification of crop problems from late detection" },
   { problem: "Inefficient, manual irrigation scheduling", solution: "IoT soil-moisture sensors feed an AI scheduler that automates irrigation timing", outcome: "35–40% water savings across monitored fields" },
   { problem: "No reliable yield forecast for planning", solution: "Historical weather + satellite NDVI data powers a gradient-boosted yield model", outcome: "Farmers plan financing, storage, and marketing 3 months ahead" },
 ];
@@ -35,23 +36,30 @@ export default function AgriculturePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative pt-28 pb-20 overflow-hidden bg-hero-mesh">
+      <section className="relative isolate overflow-hidden bg-[#14271c] pb-16 pt-28 text-white lg:pb-20 lg:pt-32">
         <div className="absolute inset-0 opacity-[0.04] bg-gradient-to-br from-green-600 to-emerald-300" aria-hidden />
-        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-5 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8 xl:px-10">
+          <div className="min-w-0">
           <div className="mb-6 inline-flex items-center justify-center rounded-2xl bg-white shadow-card border border-border p-4 text-5xl">🌱</div>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-green-600">Smart Agriculture & AgriTech Unit</p>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[#9be7b8]">Smart Agriculture & AgriTech Unit</p>
           <h1 className="mb-6 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
             Smart Agriculture &{" "}
             <span className="text-flame">AgriTech for Zimbabwe</span>
           </h1>
-          <p className="mx-auto mb-10 max-w-2xl text-lg text-muted-foreground leading-relaxed">
-            We combine AI-powered products, satellite imagery, IoT sensors, and local agronomic expertise to help farmers grow more with less — sustainably and profitably. Our flagship product, Mudhumeni, is already in the hands of 3,000+ farmers.
+          <p className="mb-8 max-w-xl text-lg text-[#d3d0dc] leading-relaxed">
+            We combine AI-powered products, satellite imagery, IoT sensors, and local agronomic expertise to help farmers grow more with less — sustainably and profitably. Our flagship product, Mudhumeni, supports agricultural advisory.
           </p>
           <Link href="/contact?subject=Agriculture+Consultation"
             className="inline-flex items-center gap-2 rounded-xl px-8 py-3.5 text-base font-semibold text-white shadow-glow hover:shadow-glow-lg hover:scale-105 transition-all"
             style={{ background: "linear-gradient(135deg,#7B2FBE 0%,#C2449F 60%,#F5821F 100%)" }}>
             Request a Consultation <ArrowRight className="h-4 w-4" />
           </Link>
+        </div>
+          <Photo
+            name="agriculture"
+            alt="Illustration of smart farming technology"
+            priority
+          />
         </div>
       </section>
 
@@ -119,7 +127,7 @@ export default function AgriculturePage() {
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-green-600 mb-1">Our AgriTech Product</p>
               <h3 className="font-extrabold text-foreground text-lg mb-1">🌾 Mudhumeni — Crop Disease Detection AI</h3>
-              <p className="text-sm text-muted-foreground">3,000+ farmers using it across Zimbabwe. Try it or deploy it for your operation.</p>
+              <p className="text-sm text-muted-foreground">Designed for farmers in Zimbabwe. Try it or deploy it for your operation.</p>
             </div>
             <Link href="/products/mudhumeni"
               className="flex-shrink-0 inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white"

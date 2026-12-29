@@ -87,7 +87,7 @@ export const PRODUCTS: ProductMeta[] = [
     icon: Scale,
     href: "/products/lexizw",
     tag: "Legal AI",
-    tagline: "Zimbabwe's first AI legal research assistant.",
+    tagline: "AI legal research for Zimbabwe.",
     description:
       "Search Zimbabwean case law, statutes, and legal precedents in plain language — and get a researched, sourced answer in seconds.",
     status: "live",
@@ -102,23 +102,23 @@ export const PRODUCTS: ProductMeta[] = [
     tag: "AgriTech AI",
     tagline: "AI for the Zimbabwean farmer — in the field, on the phone.",
     description:
-      "Point your phone at a crop and get an instant disease diagnosis. Built on 50,000+ images of Zimbabwean crops. Works on-device — no reliable internet required.",
+      "Use AI-assisted crop identification and farming advisory tools; verify recommendations with qualified agricultural professionals.",
     status: "live",
     color: "#16A34A",
     ctaLabel: "Explore Mudhumeni",
   },
   {
     id: "boq-generator",
-    label: "BOQ Generator",
+    label: "AutoBOQ",
     icon: ClipboardList,
     href: "/products/boq-generator",
     tag: "Construction AI",
-    tagline: "From engineering drawings to BOQ — in hours, not weeks.",
+    tagline: "From engineering drawings to a structured BOQ.",
     description:
-      "Upload engineering drawings and get a structured Bill of Quantities automatically. Reduces preparation time by 85% and error rate by 78%.",
+      "Upload engineering drawings and get a structured Bill of Quantities automatically. Use AI-assisted extraction and review quantities and rates before submission.",
     status: "live",
     color: "#D97706",
-    ctaLabel: "See BOQ Generator",
+    ctaLabel: "See AutoBOQ",
   },
   {
     id: "researchmind",
@@ -141,7 +141,7 @@ export const PRODUCTS: ProductMeta[] = [
     tag: "AI Assistant",
     tagline: "Your always-on AI business assistant.",
     description:
-      "Amara answers questions, handles enquiries, and connects visitors to the right team — 24/7, at near-zero marginal cost. Also available as an enterprise deployment.",
+      "Amara answers questions, handles enquiries, and connects visitors to the right team — subject to service availability. Also available as an enterprise deployment.",
     status: "live",
     color: "#C2449F",
     ctaLabel: "Chat with Amara",
@@ -169,7 +169,7 @@ export const NAV_ITEMS: NavItem[] = [
     children: [
       { label: "LexiZW", href: "/products/lexizw" },
       { label: "Mudhumeni", href: "/products/mudhumeni" },
-      { label: "BOQ Generator", href: "/products/boq-generator" },
+      { label: "AutoBOQ", href: "/products/boq-generator" },
       { label: "ResearchMind", href: "/products/researchmind" },
       { label: "Amara", href: "/products/amara" },
       { label: "Inzwi LLM", href: "/products/inzwi" },

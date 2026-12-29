@@ -1,3 +1,4 @@
+import { Photo } from "@/components/sections/home-design";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ExternalLink, Search, FileText, Shield, BookOpen, Scale, CheckCircle2 } from "lucide-react";
@@ -6,15 +7,15 @@ import { AnimatedSection } from "@/components/sections/animated-section";
 export const metadata: Metadata = {
   title: "LexiZW — Legal Research AI | Amaryllis Success",
   description:
-    "Zimbabwe's first AI legal research assistant. Search case law, statutes, and legal precedents in plain language — sourced from Zimbabwean legal databases.",
+    "AI legal research for Zimbabwe. Search case law, statutes, and legal precedents in plain language — sourced from Zimbabwean legal databases.",
 };
 
 const CAPABILITIES = [
   { icon: Search, title: "Natural Language Search", desc: "Ask legal questions in plain English — no boolean operators or database syntax required." },
   { icon: BookOpen, title: "Case Law & Precedents", desc: "Search and summarise Zimbabwean case law with source citations included." },
-  { icon: FileText, title: "Statute Lookup", desc: "Find and interpret legislation in plain language across all Zimbabwean statutes." },
+  { icon: FileText, title: "Statute Lookup", desc: "Find and interpret legislation in plain language across available Zimbabwean sources." },
   { icon: Scale, title: "Precedent Analysis", desc: "Understand how courts have applied the law across similar cases." },
-  { icon: Shield, title: "Secure & Private", desc: "No data leaves your session. Your research stays confidential." },
+  { icon: Shield, title: "Secure & Private", desc: "Review privacy terms before uploading confidential material." },
   { icon: CheckCircle2, title: "Citation Generation", desc: "Auto-generate properly formatted legal citations for any result." },
 ];
 
@@ -35,7 +36,7 @@ export default function LexiZWPage() {
         <div className="pointer-events-none absolute -top-32 -right-32 h-[400px] w-[400px] rounded-full opacity-[0.07] blur-3xl"
           style={{ background: "radial-gradient(circle, #7B2FBE, #C2449F)" }} />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
             <AnimatedSection>
               <Link href="/products" className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-purple hover:underline mb-6">
                 ← All Products
@@ -49,7 +50,7 @@ export default function LexiZWPage() {
                 LexiZW
               </h1>
               <p className="text-xl font-semibold text-brand-purple/80 italic mb-4">
-                Zimbabwe&apos;s first AI legal research assistant.
+                AI legal research for Zimbabwe.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-lg">
                 Search Zimbabwean case law, statutes, and legal precedents in plain language.
@@ -75,7 +76,20 @@ export default function LexiZWPage() {
             </AnimatedSection>
 
             {/* Right — mock UI card */}
-            <AnimatedSection delay={0.2} direction="left" className="hidden lg:block">
+            <AnimatedSection delay={0.2} direction="left" className="min-w-0 space-y-5">
+              <Photo
+                name="lexizw"
+                alt="Illustration of legal research"
+                priority
+                className="mb-5"
+              />
+              <details className="rounded-2xl border border-white/15 bg-[#18151f] p-5">
+                <summary className="cursor-pointer text-sm font-semibold text-[#d8a5f1]">
+                  View illustrative example
+                </summary>
+                <div className="mt-5">
+
+
               <div className="relative">
                 <div className="absolute -top-4 -right-4 h-full w-full rounded-3xl border border-brand-purple/10 bg-primary-50" />
                 <div className="relative rounded-3xl border border-border bg-white shadow-card p-8">
@@ -94,7 +108,7 @@ export default function LexiZWPage() {
                     </p>
                   </div>
                   <div className="rounded-xl border border-brand-purple/20 bg-primary-50 p-4 space-y-2">
-                    <p className="text-xs font-bold text-brand-purple uppercase tracking-widest">AI Research Result</p>
+                    <p className="text-xs font-bold text-brand-purple uppercase tracking-widest">Illustrative AI Research Result</p>
                     <p className="text-sm text-foreground leading-relaxed">
                       Under the Labour Act [Chapter 28:01], Section 12B, an employee may claim unfair dismissal where the employer fails to prove a valid reason...
                     </p>
@@ -105,7 +119,10 @@ export default function LexiZWPage() {
                   </div>
                 </div>
               </div>
-            </AnimatedSection>
+
+                </div>
+              </details>
+</AnimatedSection>
           </div>
         </div>
       </section>

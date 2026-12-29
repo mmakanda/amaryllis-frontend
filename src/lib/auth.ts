@@ -1,4 +1,5 @@
 import type { NextAuthOptions } from "next-auth";
+import { backendUrl } from "@/lib/backend";
 import CredentialsProvider from "next-auth/providers/credentials";
 
 interface AuthenticatedUser {
@@ -41,12 +42,13 @@ export const authOptions: NextAuthOptions = {
 
         try {
           const res = await fetch(
-            `${process.env.NEXT_PUBLIC_API_URL}/api/v1/auth/login`,
+            backendUrl("auth/login"),
             {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
               },
+              signal: AbortSignal.timeout(10_000),
               body: JSON.stringify({
                 email: credentials.email,
                 password: credentials.password,
@@ -61,6 +63,7 @@ export const authOptions: NextAuthOptions = {
           const data =
             (await res.json()) as LoginResponse;
 
+          if (data.user.role !== "admin") return null;
           return {
             id: data.user.id,
             name: data.user.full_name,
@@ -95,7 +98,7 @@ export const authOptions: NextAuthOptions = {
 
     async session({ session, token }) {
       session.accessToken = token.accessToken as string;
-      session.user.role = token.role;
+      if (session.user) session.user.role = token.role as string;
 
       return session;
     },

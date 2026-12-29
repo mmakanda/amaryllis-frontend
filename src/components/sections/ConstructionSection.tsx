@@ -1,17 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
-import Image from "next/image";
-import Link from "next/link";
-import {
-  ArrowRight,
-  BrainCircuit,
-  Calculator,
-  ClipboardList,
-  FileText,
-  Home,
-  Route,
-} from "lucide-react";
+
+import { BrainCircuit, Calculator, ClipboardList, FileText, Home, Route } from "lucide-react";
+import { Photo, Action, OfferingGrid, container, heading } from "./home-design";
+
 
 const solutions = [
   {
@@ -45,133 +37,47 @@ const solutions = [
     desc: "Keep technical documentation and project information structured, accessible, and easy to manage.",
   },
 ];
-
-// Readability comes from frosted panels, not from dimming the photo.
-const PANEL = "border border-white/15 bg-black/45 backdrop-blur-md";
-
 export default function ConstructionSection() {
   return (
-    <section id="construction" className="relative overflow-hidden py-16 md:py-24 lg:py-32">
-      {/* Photo shown as-is: no overlay, no tint */}
-      <div className="absolute inset-0">
-        <Image
-          src="/images/construction-hero.jpg"
-          alt="Construction and engineering site"
-          fill
-          quality={95}
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
-
-      <div className="relative z-10 px-5 sm:px-6 lg:px-8 xl:px-12">
-        <div className="mx-auto w-full max-w-7xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55 }}
-            className={`mb-8 max-w-3xl rounded-3xl p-6 md:mb-10 md:p-8 ${PANEL}`}
-          >
-            <span className="mb-4 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-orange-200 md:px-4">
-              Construction & Engineering
-            </span>
-            <h2 className="mb-4 text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
-              Site-tested engineering,{" "}
-              <span className="bg-gradient-to-r from-orange-300 to-amber-200 bg-clip-text text-transparent">
-                backed by smarter tools.
-              </span>
+    <section id="construction" className="scroll-mt-28 bg-[#f5eee5] py-16 text-[#302318] md:py-20">
+      <div className={container}>
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <p className="mb-3 text-sm font-semibold text-[#955415]">Construction & Engineering</p>
+            <h2 className={heading}>
+              Site-tested engineering, <span className="text-[#955415]">backed by smarter tools.</span>
             </h2>
-            <p className="max-w-2xl text-sm leading-relaxed text-white/80 md:text-base">
-              Civil works delivered with our construction partner, from road
-              rehabilitation to housing, plus AI tools for estimating, planning
-              and documentation.
+            <p className="mt-5 leading-7 text-[#605348]">
+              Civil works delivered with our construction partner,
+              from road rehabilitation to housing, plus AI tools
+              for estimating, planning and documentation.
             </p>
-          </motion.div>
-
-          <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
-            <div className="grid gap-3 sm:grid-cols-2 md:gap-4 lg:col-span-2">
-              {solutions.map((solution, i) => (
-                <motion.div
-                  key={solution.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.07 }}
-                  className={`group rounded-2xl p-5 shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:bg-black/60 md:p-6 ${PANEL}`}
-                >
-                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-orange-300">
-                    <solution.icon size={21} />
-                  </div>
-                  <h3 className="mb-2 text-sm font-semibold text-white md:text-base">
-                    {solution.title}
-                  </h3>
-                  <p className="text-xs leading-relaxed text-white/75 md:text-sm">
-                    {solution.desc}
-                  </p>
-                </motion.div>
-              ))}
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Action href="/construction" label="Explore engineering services" />
+              <Action href="/contact?subject=Construction+Quote" label="Start a project" secondary />
             </div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55 }}
-              className="self-start rounded-2xl border border-white/15 bg-black/55 p-6 shadow-2xl backdrop-blur-md md:p-7"
-            >
-              <span className="mb-3 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white">
-                Featured Product
-              </span>
-              <h3 className="mb-3 text-2xl font-bold text-white">AutoBOQ</h3>
-              <p className="mb-6 text-sm leading-relaxed text-white/80">
-                AI-assisted Bill of Quantities generation from project requirements
-                and technical documentation.
-              </p>
-
-              <div className="mb-6 rounded-xl border border-white/10 bg-black/30 p-4 font-mono text-[11px] text-white/70">
-                <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2">
-                  <span className="text-white">PROJECT</span>
-                  <span className="text-orange-300">BOQ</span>
-                </div>
-                <div className="space-y-2">
-                  <div className="flex justify-between"><span>Earthworks</span><span>4,200 m&sup3;</span></div>
-                  <div className="flex justify-between"><span>Drainage</span><span>1,240 m</span></div>
-                  <div className="flex justify-between"><span>Kerbing</span><span>860 m</span></div>
-                </div>
-                <p className="mt-3 border-t border-white/10 pt-2 text-[10px] uppercase tracking-[.14em] text-white/45">
-                  Sample output
-                </p>
-              </div>
-
-              <Link
-                href="/products/boq-generator"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-orange-300 transition-colors hover:text-orange-200"
-              >
-                Explore AutoBOQ <ArrowRight className="h-4 w-4" />
-              </Link>
-            </motion.div>
           </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className={`mt-8 flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between md:mt-10 md:p-6 ${PANEL}`}
-          >
-            <div>
-              <p className="text-sm font-semibold text-white">Have a construction or engineering challenge?</p>
-              <p className="mt-1 text-xs text-white/70 md:text-sm">
-                Let&apos;s explore the right combination of engineering expertise and technology.
-              </p>
+          <Photo name="construction" alt="Illustration of engineers reviewing plans at a civil works site" />
+        </div>
+        <div className="mt-10">
+          <OfferingGrid items={solutions} tone="construction" />
+        </div>
+        <div className="mt-8 grid items-center gap-6 rounded-2xl bg-[#2b231e] p-6 text-white lg:grid-cols-[1fr_2fr] lg:p-8">
+          <Photo name="autoboq" alt="Illustration of digital quantity surveying" />
+          <div>
+            <span className="inline-flex rounded-full border border-[#a97d40] px-3 py-1 text-xs font-semibold text-[#ffcf8b]">
+              Temporarily unavailable
+            </span>
+            <h3 className="mt-3 text-2xl font-semibold">AutoBOQ</h3>
+            <p className="mt-2 leading-7 text-[#e3d5c8]">
+              AI-assisted Bill of Quantities generation from engineering
+              drawings and project requirements. Quantities and rates
+              require professional review before submission.
+            </p>
+            <div className="mt-5">
+              <Action href="/products/boq-generator" label="Learn about AutoBOQ" />
             </div>
-            <Link
-              href="/contact?subject=Construction+Quote"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 via-purple-500 to-orange-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-purple-950/30 transition-all hover:-translate-y-0.5 hover:shadow-xl"
-            >
-              Start a Project <ArrowRight className="h-4 w-4" />
-            </Link>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

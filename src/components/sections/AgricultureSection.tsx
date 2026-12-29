@@ -1,23 +1,15 @@
 "use client";
 
-import { motion } from "framer-motion";
-import Image from "next/image";
-import Link from "next/link";
-import {
-  ArrowRight,
-  Bug,
-  Droplets,
-  HeartPulse,
-  Radio,
-  Smartphone,
-  TrendingUp,
-} from "lucide-react";
+
+import { Bug, Droplets, HeartPulse, Radio, Smartphone, TrendingUp } from "lucide-react";
+import { Photo, Action, OfferingGrid, container, heading } from "./home-design";
+
 
 const features = [
   {
     icon: Bug,
     title: "Crop Advisory & Disease Detection",
-    desc: "Image-based diagnosis with treatment guidance, built on Zimbabwean crop data.",
+    desc: "AI-assisted crop identification and advisory, subject to qualified agricultural review.",
   },
   {
     icon: Droplets,
@@ -45,130 +37,44 @@ const features = [
     desc: "Soil, weather and livestock monitoring with low-power networks.",
   },
 ];
-
-const credentials = [
-  "Run on our own farm",
-  "Piggery operations",
-  "Mudhumeni: live",
-];
-
-// Readability comes from frosted panels, not from dimming the photo.
-const PANEL = "border border-white/15 bg-black/45 backdrop-blur-md";
-
 export default function AgricultureSection() {
   return (
-    <section id="agriculture" className="relative overflow-hidden py-16 md:py-24 lg:py-32">
-      {/* Photo shown as-is: no overlay, no tint */}
-      <div className="absolute inset-0">
-        <Image
-          src="/images/agriculture-hero.jpg"
-          alt="Smart Agriculture"
-          fill
-          quality={95}
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
-
-      <div className="relative z-10 px-5 sm:px-6 lg:px-8 xl:px-12">
-        <div className="mx-auto w-full max-w-7xl">
-          <div className="grid items-start gap-8 md:gap-12 lg:grid-cols-2 lg:gap-16">
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className={`min-w-0 rounded-3xl p-6 md:p-8 ${PANEL}`}
-            >
-              <span className="mb-3 inline-block rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white md:mb-4 md:px-4 md:py-1.5 md:text-sm">
-                Smart Agriculture & AgriTech
-              </span>
-              <h2 className="mb-4 break-words text-2xl font-bold tracking-tight text-white sm:text-3xl md:mb-6 md:text-4xl">
-                Built by people who{" "}
-                <span className="bg-gradient-to-r from-green-300 to-emerald-300 bg-clip-text text-transparent">
-                  actually farm
-                </span>
-              </h2>
-              <p className="mb-5 break-words text-sm leading-relaxed text-white/80 md:text-base">
-                We run our own farming operation, so what we build gets tested
-                where it matters. From AI crop advisory to livestock tools, our
-                technology is designed for Zimbabwean conditions.
+    <section id="agriculture" className="scroll-mt-28 bg-[#eef4ed] py-16 text-[#17291c] md:py-20">
+      <div className={container}>
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+          <Photo name="agriculture" alt="Illustration of a farmer using mobile technology in a maize field" />
+          <div>
+            <p className="mb-3 text-sm font-semibold text-[#236b40]">Smart Agriculture & AgriTech</p>
+            <h2 className={heading}>
+              Practical technology for <span className="text-[#236b40]">better farming.</span>
+            </h2>
+            <p className="mt-5 leading-7 text-[#405347]">
+              Agricultural technology designed around Zimbabwean
+              conditions, from crop advisory to livestock tools and farm management.
+            </p>
+            <div className="mt-6 rounded-2xl border border-[#cdddcf] bg-[#dcebdc] p-5 sm:p-6">
+              <h3 className="text-xl font-semibold">Mudhumeni</h3>
+              <p className="mt-2 text-sm leading-6 text-[#405347]">
+                AI-assisted crop identification and farming advisory.
+                Verify recommendations with qualified agricultural professionals.
               </p>
-
-              <div className="mb-6 flex flex-wrap gap-2 md:mb-8">
-                {credentials.map((c) => (
-                  <span
-                    key={c}
-                    className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-medium text-white md:text-xs"
-                  >
-                    {c}
-                  </span>
-                ))}
+              <div className="mt-4">
+                <Action href="/products/mudhumeni" label="Explore Mudhumeni" />
               </div>
-
-              <div className="rounded-2xl border border-white/15 bg-black/35 p-4 md:p-6">
-                <div className="mb-3 flex items-center gap-3 md:mb-4 md:gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 md:h-12 md:w-12">
-                    <Smartphone className="text-green-300" size={20} />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="text-sm font-bold text-white md:text-base">Mudhumeni</h3>
-                    <p className="text-[11px] text-white/65 md:text-xs">
-                      AI for the Zimbabwean farmer
-                    </p>
-                  </div>
-                </div>
-                <p className="mb-3 break-words text-xs text-white/80 md:mb-4 md:text-sm">
-                  Point your phone at a crop and get an instant disease diagnosis.
-                  Built on 50,000+ images of Zimbabwean crops, and works on-device
-                  without reliable internet.
-                </p>
-                <Link
-                  href="/products/mudhumeni"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-green-300 transition-colors hover:text-green-200"
-                >
-                  Explore Mudhumeni <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </motion.div>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4">
-              {features.map((f, i) => (
-                <motion.div
-                  key={f.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
-                  className={`rounded-xl p-4 transition-colors hover:bg-black/60 md:p-5 ${PANEL}`}
-                >
-                  <f.icon className="mb-3 text-green-300" size={22} />
-                  <h3 className="mb-1 break-words text-sm font-semibold text-white">{f.title}</h3>
-                  <p className="break-words text-xs leading-relaxed text-white/75">{f.desc}</p>
-                </motion.div>
-              ))}
             </div>
           </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className={`mt-8 flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between md:mt-10 md:p-6 ${PANEL}`}
-          >
-            <div>
-              <p className="text-sm font-semibold text-white">Running a farm or livestock operation?</p>
-              <p className="mt-1 text-xs text-white/70 md:text-sm">
-                Tell us what slows you down and we will tell you what is worth building.
-              </p>
-            </div>
-            <Link
-              href="/contact?subject=Agriculture+Enquiry"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 via-purple-500 to-orange-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-purple-950/30 transition-all hover:-translate-y-0.5 hover:shadow-xl"
-            >
-              Talk to us <ArrowRight className="h-4 w-4" />
-            </Link>
-          </motion.div>
+        </div>
+        <div className="mt-10">
+          <OfferingGrid items={features} tone="agriculture" />
+        </div>
+        <div className="mt-8 flex flex-col justify-between gap-5 rounded-2xl bg-[#dcebdc] p-6 sm:flex-row sm:items-center">
+          <div>
+            <h3 className="font-semibold">Running a farm or livestock operation?</h3>
+            <p className="mt-2 text-sm leading-6 text-[#405347]">
+              Let&apos;s discuss the practical technology your operation needs.
+            </p>
+          </div>
+          <Action href="/contact?subject=Agriculture+Enquiry" label="Talk to us" />
         </div>
       </div>
     </section>

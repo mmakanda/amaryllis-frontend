@@ -3,9 +3,6 @@ const nextConfig = {
   // ── Output ────────────────────────────────────────────────
   // 'standalone' bundles only the files needed for production,
   // which is optimal for Vercel and Docker deployments.
-        eslint: {
-           ignoreDuringBuilds:true,
-        },
         output: "standalone",
   // ── Images ────────────────────────────────────────────────
   images: {
@@ -39,7 +36,7 @@ const nextConfig = {
       },
       {
         key: "X-XSS-Protection",
-        value: "1; mode=block",
+        value: "0",
       },
       // Stop MIME-type sniffing
       {
@@ -78,6 +75,7 @@ const nextConfig = {
           "img-src 'self' data: blob: https:",
           "connect-src 'self' https://api.amaryllissuccess.co.zw wss://api.amaryllissuccess.co.zw",
           "frame-src 'none'",
+          "frame-ancestors 'self'",
           "object-src 'none'",
           "base-uri 'self'",
           "form-action 'self'",
@@ -112,14 +110,13 @@ const nextConfig = {
   },
   // ── Environment Variables exposed to the browser ─────────
   env: {
-    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
-    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+        NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
     NEXT_PUBLIC_WA_NUMBER: process.env.NEXT_PUBLIC_WA_NUMBER,
   },
   // ── Compiler options ─────────────────────────────────────
   compiler: {
     // Remove console.log in production
-    removeConsole: process.env.NODE_ENV === "production",
+    removeConsole: process.env.NODE_ENV === "production" ? { exclude: ["error", "warn"] } : false,
   },
   // ── Experimental ─────────────────────────────────────────
   experimental: {

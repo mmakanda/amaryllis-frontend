@@ -17,13 +17,13 @@ export default function AdminLoginPage() {
     e.preventDefault();
     setError("");
     setLoading(true);
-    const res = await signIn("credentials", { email, password, redirect: false });
-    setLoading(false);
-    if (res?.ok) {
-      router.push("/admin/dashboard");
-    } else {
-      setError("Invalid email or password.");
-    }
+    try {
+      const res = await signIn("credentials", { email, password, redirect: false });
+      if (res?.ok) router.push("/admin/dashboard");
+      else setError("Sign-in failed. Check your credentials or contact support.");
+    } catch {
+      setError("Sign-in service unavailable. Please try again later.");
+    } finally { setLoading(false); }
   }
 
   return (

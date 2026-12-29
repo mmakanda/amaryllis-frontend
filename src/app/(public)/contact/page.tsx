@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -11,10 +11,10 @@ import { waLink } from "@/lib/utils";
 import apiClient from "@/lib/api-client";
 
 const schema = z.object({
-  name:    z.string().min(2, "Name must be at least 2 characters"),
-  email:   z.string().email("Please enter a valid email"),
-  subject: z.string().min(3, "Subject must be at least 3 characters"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
+  name:    z.string().trim().max(120).min(2, "Name must be at least 2 characters"),
+  email:   z.string().trim().max(255).email("Please enter a valid email"),
+  subject: z.string().trim().max(200).min(3, "Subject must be at least 3 characters"),
+  message: z.string().trim().max(5000).min(10, "Message must be at least 10 characters"),
 });
 
 type FormValues = z.infer<typeof schema>;
@@ -23,14 +23,23 @@ export default function ContactPage() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
 
-  const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm<FormValues>({
+  const requestKey = useRef<string | null>(null);
+  const { register, handleSubmit, formState: { errors, isSubmitting }, reset, setValue } = useForm<FormValues>({
     resolver: zodResolver(schema),
   });
+
+  useEffect(() => {
+    const subject = new URLSearchParams(window.location.search).get("subject");
+    if (subject) setValue("subject", subject.slice(0, 200));
+  }, [setValue]);
 
   async function onSubmit(data: FormValues) {
     setError("");
     try {
-      await apiClient.post("/contact", data);
+      requestKey.current ??= crypto.randomUUID();
+      const result = await apiClient.post("/contact", { ...data, request_key: requestKey.current });
+      if (result.data?.success !== true) throw new Error("Submission not confirmed. Please retry.");
+      requestKey.current = null;
       setSent(true);
       reset();
     } catch (e: unknown) {
@@ -115,7 +124,7 @@ export default function ContactPage() {
                 <h2 className="text-xl font-bold text-foreground mb-6">Send Us a Message</h2>
 
                 {sent ? (
-                  <div className="flex flex-col items-center justify-center py-16 text-center">
+                  <div role="status" className="flex flex-col items-center justify-center py-16 text-center">
                     <CheckCircle2 className="h-14 w-14 text-green-500 mb-4" />
                     <h3 className="text-lg font-bold text-foreground mb-2">Message Sent!</h3>
                     <p className="text-muted-foreground text-sm max-w-sm">
@@ -126,38 +135,38 @@ export default function ContactPage() {
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+                  <form noValidate onSubmit={(event) => { void handleSubmit(onSubmit)(event); }} onChange={() => { requestKey.current = null; }} className="space-y-5">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-1.5">Full Name *</label>
-                        <input {...register("name")} placeholder="Your full name"
+                        <label htmlFor="contact-name" className="block text-sm font-medium text-foreground mb-1.5">Full Name *</label>
+                        <input {...register("name")} id="contact-name" required autoComplete="name" maxLength={120} aria-invalid={!!errors.name} aria-describedby={errors.name ? "error-name" : undefined} placeholder="Your full name"
                           className="w-full rounded-xl border border-border px-4 py-2.5 text-sm outline-none focus:border-brand-purple focus:ring-1 focus:ring-brand-purple transition-colors" />
-                        {errors.name && <p className="mt-1 text-xs text-error">{errors.name.message}</p>}
+                        {errors.name && <p id="error-name" className="mt-1 text-xs text-error">{errors.name.message}</p>}
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-1.5">Email Address *</label>
-                        <input {...register("email")} type="email" placeholder="you@company.com"
+                        <label htmlFor="contact-email" className="block text-sm font-medium text-foreground mb-1.5">Email Address *</label>
+                        <input {...register("email")} id="contact-email" required autoComplete="email" maxLength={255} aria-invalid={!!errors.email} aria-describedby={errors.email ? "error-email" : undefined} type="email" placeholder="you@company.com"
                           className="w-full rounded-xl border border-border px-4 py-2.5 text-sm outline-none focus:border-brand-purple focus:ring-1 focus:ring-brand-purple transition-colors" />
-                        {errors.email && <p className="mt-1 text-xs text-error">{errors.email.message}</p>}
+                        {errors.email && <p id="error-email" className="mt-1 text-xs text-error">{errors.email.message}</p>}
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-1.5">Subject *</label>
-                      <input {...register("subject")} placeholder="How can we help?"
+                      <label htmlFor="contact-subject" className="block text-sm font-medium text-foreground mb-1.5">Subject *</label>
+                      <input {...register("subject")} id="contact-subject" required maxLength={200} aria-invalid={!!errors.subject} aria-describedby={errors.subject ? "error-subject" : undefined} placeholder="How can we help?"
                         className="w-full rounded-xl border border-border px-4 py-2.5 text-sm outline-none focus:border-brand-purple focus:ring-1 focus:ring-brand-purple transition-colors" />
-                      {errors.subject && <p className="mt-1 text-xs text-error">{errors.subject.message}</p>}
+                      {errors.subject && <p id="error-subject" className="mt-1 text-xs text-error">{errors.subject.message}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-1.5">Message *</label>
-                      <textarea {...register("message")} rows={6} placeholder="Tell us about your project or enquiry..."
+                      <label htmlFor="contact-message" className="block text-sm font-medium text-foreground mb-1.5">Message *</label>
+                      <textarea {...register("message")} id="contact-message" required maxLength={5000} aria-invalid={!!errors.message} aria-describedby={errors.message ? "error-message" : undefined} rows={6} placeholder="Tell us about your project or enquiry..."
                         className="w-full rounded-xl border border-border px-4 py-2.5 text-sm outline-none focus:border-brand-purple focus:ring-1 focus:ring-brand-purple transition-colors resize-none" />
-                      {errors.message && <p className="mt-1 text-xs text-error">{errors.message.message}</p>}
+                      {errors.message && <p id="error-message" className="mt-1 text-xs text-error">{errors.message.message}</p>}
                     </div>
 
                     {error && (
-                      <div className="rounded-xl bg-red-50 border border-red-100 px-4 py-3 text-sm text-error">
+                      <div role="alert" className="rounded-xl bg-red-50 border border-red-100 px-4 py-3 text-sm text-error">
                         {error}
                       </div>
                     )}

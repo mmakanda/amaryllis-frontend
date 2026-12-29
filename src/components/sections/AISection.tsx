@@ -41,7 +41,7 @@ export default function AISection() {
       {/* Background image */}
       <div className="absolute inset-0">
         <Image
-          src="/images/it-hero.jpg"
+          src="/images/v1.1/ai-solutions.webp"
           alt="Enterprise technology infrastructure"
           fill
           quality={90}

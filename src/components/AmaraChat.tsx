@@ -1,8 +1,11 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { normalizeAmaraMarkdown } from "@/lib/amara-markdown";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, X, Send, Bot, User, Loader2 } from "lucide-react";
+import { X, Send, Bot, User, Loader2 } from "lucide-react";
 
 interface Message {
   role: "user" | "assistant";
@@ -10,9 +13,9 @@ interface Message {
   id: string;
 }
 
-const API_URL = `${process.env.NEXT_PUBLIC_API_URL}/api/v1/chat/`;
+const API_URL = "/api/service/chat";
 
-export default function AmaraChat() {
+export default function AmaraChat({ inline = false }: { inline?: boolean }) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -25,11 +28,7 @@ export default function AmaraChat() {
   const [typing, setTyping] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const sessionId = useRef<string>(
-    typeof crypto !== "undefined" && crypto.randomUUID
-      ? crypto.randomUUID()
-      : Math.random().toString(36).slice(2)
-  ).current;
+  const sessionIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -43,7 +42,7 @@ export default function AmaraChat() {
 
   const handleSend = async () => {
     const text = input.trim();
-    if (!text) return;
+    if (!text || typing) return;
 
     const userMsg: Message = { role: "user", content: text, id: Date.now().toString() };
     setMessages((prev) => [...prev, userMsg]);
@@ -51,11 +50,26 @@ export default function AmaraChat() {
     setTyping(true);
 
     try {
+      sessionIdRef.current ??=
+        typeof crypto !== "undefined" && crypto.randomUUID
+          ? crypto.randomUUID()
+          : Math.random().toString(36).slice(2);
+
       const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ session_id: sessionId, message: text }),
+        body: JSON.stringify({ session_id: sessionIdRef.current, message: text }),
+        signal: AbortSignal.timeout(32_000),
       });
+
+      if ([429, 503].includes(res.status) && res.headers.has("Retry-After")) {
+        setMessages((prev) => [...prev, {
+          role: "assistant",
+          id: (Date.now() + 1).toString(),
+          content: "Amara is temporarily busy. Please try again later, or contact our team at [support@amaryllissuccess.co.zw](mailto:support@amaryllissuccess.co.zw).",
+        }]);
+        return;
+      }
 
       if (!res.ok) throw new Error(`Chat request failed: ${res.status}`);
 
@@ -85,31 +99,37 @@ export default function AmaraChat() {
   return (
     <>
       <AnimatePresence>
-        {!open && (
+        {!inline && !open && (
           <motion.button
-            initial={{ scale: 0, opacity: 0 }}
+            initial={false}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             onClick={() => setOpen(true)}
-            className="fixed bottom-5 right-5 md:bottom-8 md:right-8 z-50 w-14 h-14 rounded-full flex items-center justify-center text-white shadow-lg shadow-brand-purple/30"
+            className="fixed bottom-20 right-3 sm:bottom-24 sm:right-6 z-[70] h-14 w-14 sm:w-auto sm:px-5 gap-2 rounded-full flex items-center justify-center text-white focus-ring shadow-lg shadow-brand-purple/30"
             style={{ background: "linear-gradient(135deg, #7B2FBE 0%, #C2449F 60%, #F5821F 100%)" }}
-            aria-label="Open chat"
+            aria-label="Ask Amara, AI assistant"
           >
-            <MessageCircle size={26} />
+            <Bot size={23} aria-hidden="true" />
+            <span className="hidden text-sm font-semibold sm:inline">
+              Ask Amara
+            </span>
           </motion.button>
         )}
       </AnimatePresence>
 
       <AnimatePresence>
-        {open && (
+        {(inline || open) && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            initial={inline ? false : { opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.25 }}
-            className="fixed bottom-5 right-5 md:bottom-8 md:right-8 z-50 w-[92vw] max-w-[380px] h-[500px] md:h-[520px] rounded-2xl overflow-hidden flex flex-col bg-midnight-900 border border-white/10 shadow-2xl"
+            className={inline
+              ? "relative w-full h-[480px] sm:h-[520px] rounded-3xl overflow-hidden flex flex-col bg-[#100e16] border border-white/10 shadow-2xl"
+              : "fixed bottom-20 left-3 right-3 sm:left-auto sm:bottom-24 sm:right-6 z-[70] w-auto sm:w-[380px] h-[500px] md:h-[520px] max-h-[calc(100dvh_-_8rem)] rounded-2xl overflow-hidden flex flex-col bg-midnight-900 border border-white/10 shadow-2xl"
+            }
           >
             <div
               className="flex items-center justify-between px-4 py-3 shrink-0"
@@ -124,17 +144,18 @@ export default function AmaraChat() {
                   <div className="text-[10px] text-white/80">AI Assistant</div>
                 </div>
               </div>
-              <button
+              {!inline && (<button
                 onClick={() => setOpen(false)}
                 className="p-1.5 rounded-lg hover:bg-white/10 transition-colors"
                 aria-label="Close chat"
               >
                 <X size={18} className="text-white" />
-              </button>
+              </button>)}
             </div>
 
             <div
               ref={scrollRef}
+              role="log" aria-live="polite"
               className="flex-1 overflow-y-auto p-4 space-y-3 no-scrollbar"
             >
               {messages.map((msg) => (
@@ -156,13 +177,27 @@ export default function AmaraChat() {
                     )}
                   </div>
                   <div
-                    className={`max-w-[80%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed ${
+                    className={`min-w-0 px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed ${
                       msg.role === "assistant"
-                        ? "bg-white/5 text-white/90 rounded-tl-sm"
-                        : "bg-brand-purple/20 text-white rounded-tr-sm"
+                        ? "flex-1 bg-white/5 text-white/90 rounded-tl-sm"
+                        : "max-w-[80%] bg-brand-purple/20 text-white rounded-tr-sm"
                     }`}
                   >
-                    {msg.content}
+                    {msg.role === "assistant" ? (
+      <div className="space-y-3 min-w-0 overflow-x-auto [overflow-wrap:anywhere] [&_p]:whitespace-pre-line [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1.5 [&_strong]:font-semibold [&_strong]:text-white [&_h1]:font-bold [&_h2]:font-bold [&_h3]:font-bold [&_h1]:text-base [&_h2]:text-base [&_a]:text-purple-300 [&_a]:underline [&_a]:underline-offset-2 [&_th]:p-2 [&_td]:p-2 [&_td]:border [&_td]:border-white/10 [&_pre]:overflow-x-auto [&_blockquote]:border-l-2 [&_blockquote]:border-purple-400 [&_blockquote]:pl-3">
+        <ReactMarkdown
+          skipHtml
+          remarkPlugins={[remarkGfm]}
+          disallowedElements={["img"]}
+        >
+          {normalizeAmaraMarkdown(msg.content)}
+        </ReactMarkdown>
+      </div>
+    ) : (
+      <span className="whitespace-pre-wrap break-words">
+        {msg.content}
+      </span>
+    )}
                   </div>
                 </div>
               ))}
@@ -187,8 +222,8 @@ export default function AmaraChat() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder="Ask me anything..."
-                  className="flex-1 bg-transparent text-sm text-white placeholder:text-midnight-400 outline-none"
+                  placeholder="Ask me anything..." aria-label="Message Amara" maxLength={1000}
+                  className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-midnight-400 outline-none"
                 />
                 <button
                   onClick={handleSend}
@@ -200,7 +235,7 @@ export default function AmaraChat() {
                 </button>
               </div>
               <p className="text-[10px] text-midnight-400 text-center mt-1.5">
-                Amara may produce inaccurate information.
+                AI replies may be inaccurate. Uses an external AI provider; avoid confidential information.
               </p>
             </div>
           </motion.div>

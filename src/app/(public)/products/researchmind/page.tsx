@@ -1,5 +1,6 @@
 "use client";
 
+import { Photo } from "@/components/sections/home-design";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, FileText, GitMerge, MessageSquare, BookMarked, Search, CheckCircle2 } from "lucide-react";
@@ -29,19 +30,17 @@ export default function ResearchMindPage() {
 
   async function handleWaitlist(e: React.FormEvent) {
     e.preventDefault();
-    if (!email) return;
+    if (!email || status === "loading" || status === "success") return;
     setStatus("loading");
     try {
-      await fetch(`https://formsubmit.co/makandamichael@gmail.com`, {
+      const response = await fetch("/api/service/waitlist", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          email,
-          subject: "ResearchMind Waitlist Signup",
-          message: `New waitlist signup: ${email}`,
-          _captcha: "false",
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, product: "researchmind", segment: "general" }),
+        signal: AbortSignal.timeout(32_000),
       });
+      const data = await response.json();
+      if (!response.ok || data.success !== true) throw new Error("Waitlist not confirmed");
       setStatus("success");
       setEmail("");
     } catch {
@@ -53,9 +52,9 @@ export default function ResearchMindPage() {
     <>
       {/* ── Hero ─────────────────────────────────────────── */}
       <section className="relative pt-32 pb-20 overflow-hidden"
-        style={{ background: "radial-gradient(ellipse at 20% 50%, rgba(2,132,199,0.08) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(123,47,190,0.06) 0%, transparent 55%), #ffffff" }}>
+        style={{ background: "radial-gradient(ellipse at 20% 50%, rgba(2,132,199,0.08) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(123,47,190,0.06) 0%, transparent 55%), #080811" }}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
             <AnimatedSection>
               <Link href="/products" className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-purple hover:underline mb-6">
                 ← All Products
@@ -87,7 +86,7 @@ export default function ResearchMindPage() {
               {/* Waitlist form */}
               <form onSubmit={handleWaitlist} className="flex flex-col sm:flex-row gap-3 max-w-md">
                 <input
-                  type="email"
+                  type="email" aria-label="Email address" autoComplete="email" maxLength={255}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
@@ -104,12 +103,25 @@ export default function ResearchMindPage() {
                 </button>
               </form>
               {status === "error" && (
-                <p className="mt-2 text-xs text-red-500">Something went wrong — try again or email us directly.</p>
+                <p role="status" className="mt-2 text-xs text-red-500">Something went wrong — try again or email us directly.</p>
               )}
             </AnimatedSection>
 
             {/* Right — capability preview */}
-            <AnimatedSection delay={0.2} direction="left" className="hidden lg:block">
+            <AnimatedSection delay={0.2} direction="left" className="min-w-0 space-y-5">
+              <Photo
+                name="researchmind"
+                alt="Illustration of academic research"
+                priority
+                className="mb-5"
+              />
+              <details className="rounded-2xl border border-white/15 bg-[#18151f] p-5">
+                <summary className="cursor-pointer text-sm font-semibold text-[#d8a5f1]">
+                  View illustrative example
+                </summary>
+                <div className="mt-5">
+
+
               <div className="relative">
                 <div className="absolute -top-4 -right-4 h-full w-full rounded-3xl border border-sky-200 bg-sky-50/50" />
                 <div className="relative rounded-3xl border border-border bg-white shadow-card p-8">
@@ -142,7 +154,10 @@ export default function ResearchMindPage() {
                   </div>
                 </div>
               </div>
-            </AnimatedSection>
+
+                </div>
+              </details>
+</AnimatedSection>
           </div>
         </div>
       </section>
@@ -203,7 +218,7 @@ export default function ResearchMindPage() {
             </p>
             <form onSubmit={handleWaitlist} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
               <input
-                type="email"
+                type="email" aria-label="Email address" autoComplete="email" maxLength={255}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"

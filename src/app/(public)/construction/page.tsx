@@ -1,3 +1,4 @@
+import { Photo } from "@/components/sections/home-design";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -57,20 +58,21 @@ const PRINCIPLES = [
 export default function ConstructionPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-hero-mesh pb-20 pt-28 md:pb-28 md:pt-36">
+      <section className="relative isolate overflow-hidden bg-[#2a211b] pb-16 pt-28 text-white lg:pb-20 lg:pt-32">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(123,47,190,0.14),transparent_32%),radial-gradient(circle_at_80%_30%,rgba(245,130,31,0.12),transparent_30%)]" />
-        <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="mb-5 inline-flex rounded-full border border-purple-200/20 bg-white/60 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-purple-700 shadow-sm backdrop-blur-xl">
+        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-5 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8 xl:px-10">
+          <div className="min-w-0">
+          <span className="mb-5 inline-flex rounded-full border border-purple-200/20 bg-[#332a3d] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#e6c3ff] shadow-sm backdrop-blur-xl">
             Construction & Engineering
           </span>
           <h1 className="mb-6 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
             AI-Powered Construction &amp; Engineering
           </h1>
-          <p className="mx-auto mb-9 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          <p className="mb-8 max-w-xl text-lg leading-relaxed text-[#d3d0dc]">
             Smarter estimating. Better documentation. Faster project preparation.
             Practical technology for construction and engineering teams.
           </p>
-          <div className="flex flex-col justify-center gap-3 sm:flex-row">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <Link
               href="/products/boq-generator"
               className="inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-base font-semibold text-white shadow-glow transition-all hover:scale-[1.02]"
@@ -80,11 +82,17 @@ export default function ConstructionPage() {
             </Link>
             <Link
               href="/contact?subject=Construction+Quote"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white/70 px-7 py-3.5 text-base font-semibold text-foreground shadow-sm backdrop-blur-xl transition-all hover:bg-white"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-[#332a3d] px-7 py-3.5 text-base font-semibold text-foreground shadow-sm backdrop-blur-xl transition-all hover:bg-[#493951]"
             >
               Start a Project
             </Link>
           </div>
+        </div>
+          <Photo
+            name="construction"
+            alt="Illustration of civil engineering and construction"
+            priority
+          />
         </div>
       </section>
 

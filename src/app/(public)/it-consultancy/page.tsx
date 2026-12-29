@@ -1,3 +1,4 @@
+import { Photo } from "@/components/sections/home-design";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Server, Code2, Brain, LayoutDashboard, ShieldCheck, Headphones } from "lucide-react";
@@ -28,16 +29,17 @@ export default function ITConsultancyPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative pt-28 pb-20 overflow-hidden bg-hero-mesh">
+      <section className="relative isolate overflow-hidden bg-[#101522] pb-16 pt-28 text-white lg:pb-20 lg:pt-32">
         <div className="absolute inset-0 opacity-[0.04] bg-gradient-to-br from-brand-purple to-brand-magenta" aria-hidden />
-        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-5 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8 xl:px-10">
+          <div className="min-w-0">
           <div className="mb-6 inline-flex items-center justify-center rounded-2xl bg-white shadow-card border border-border p-4 text-5xl">💡</div>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-brand-purple">Enterprise IT & Managed Services Unit</p>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[#d8a5f1]">Enterprise IT & Managed Services Unit</p>
           <h1 className="mb-6 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
             Enterprise IT &{" "}
             <span className="text-flame">AI Consulting</span>
           </h1>
-          <p className="mx-auto mb-10 max-w-2xl text-lg text-muted-foreground leading-relaxed">
+          <p className="mb-8 max-w-xl text-lg text-[#d3d0dc] leading-relaxed">
             From managed infrastructure to custom AI deployments — we help Zimbabwean businesses work smarter, move faster, and stay secure. Our own AI products are proof of what we can build for you.
           </p>
           <Link href="/contact?subject=Discovery+Call"
@@ -45,6 +47,12 @@ export default function ITConsultancyPage() {
             style={{ background: "linear-gradient(135deg,#7B2FBE 0%,#C2449F 60%,#F5821F 100%)" }}>
             Book a Discovery Call <ArrowRight className="h-4 w-4" />
           </Link>
+        </div>
+          <Photo
+            name="enterprise"
+            alt="Illustration of enterprise technology professionals"
+            priority
+          />
         </div>
       </section>
 

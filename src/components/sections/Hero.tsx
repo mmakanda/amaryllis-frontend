@@ -1,240 +1,90 @@
 "use client";
 
-import { motion } from "framer-motion";
+
 import Link from "next/link";
-import Image from "next/image";
-import {
-  ArrowDownRight,
-  ArrowRight,
-  BrainCircuit,
-  Sparkles,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Photo, Action, container } from "./home-design";
 
-const CAPABILITIES = [
-  "AI Products",
-  "Digital Engineering",
-  "Industry Solutions",
+
+
+const tiles = [
+  {
+    name: "enterprise",
+    label: "Enterprise Technology & AI",
+    alt: "Illustration of technology professionals collaborating in an office",
+    href: "/it-consultancy",
+    featured: true,
+  },
+  {
+    name: "agriculture",
+    label: "Smart Agriculture",
+    alt: "Illustration of a farmer using a smartphone in a crop field",
+    href: "/agriculture",
+    featured: false,
+  },
+  {
+    name: "construction",
+    label: "Construction & Engineering",
+    alt: "Illustration of engineers reviewing drawings at a road construction site",
+    href: "/construction",
+    featured: false,
+  },
 ];
-
-// Only keep claims you can stand behind in a reference check.
-const STATS = [
-  { value: "4", label: "live AI products" },
-  { value: "3", label: "core industries" },
-  { value: "5 days", label: "to a fixed-scope proposal" },
-];
-
-type HeroTileProps = {
-  src: string;
-  alt: string;
-  label: string;
-  sizes: string;
-  priority?: boolean;
-  className?: string;
-};
-
-function HeroTile({
-  src,
-  alt,
-  label,
-  sizes,
-  priority = false,
-  className = "",
-}: HeroTileProps) {
-  return (
-    <div
-      className={`relative overflow-hidden rounded-[1.6rem] border border-white/15 shadow-2xl ${className}`}
-    >
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        priority={priority}
-        sizes={sizes}
-        className="object-cover transition-transform duration-700 hover:scale-[1.03]"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-      <div className="absolute bottom-4 left-4">
-        <span className="rounded-full border border-white/15 bg-black/30 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.16em] text-white/75 backdrop-blur-xl">
-          {label}
-        </span>
-      </div>
-    </div>
-  );
-}
 
 export default function Hero() {
   return (
-    <section className="relative isolate min-h-[760px] overflow-hidden bg-[#09090f] lg:min-h-[820px]">
-      <div className="absolute inset-0">
-        <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#7B2FBE]/20 blur-[120px]" />
-        <div className="absolute right-0 top-0 h-96 w-96 rounded-full bg-[#F5821F]/12 blur-[130px]" />
-        <div className="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-[#C2449F]/10 blur-[120px]" />
-      </div>
-
-      <div className="relative z-10 mx-auto grid min-h-[760px] max-w-7xl items-center gap-12 px-5 pb-16 pt-28 sm:px-6 lg:grid-cols-[1.02fr_.98fr] lg:px-8 lg:pt-32 xl:min-h-[820px] xl:px-10">
-        <div className="max-w-2xl">
-          <motion.div
-            initial={{ opacity: 0, transform: "translateY(18px)" }}
-            animate={{ opacity: 1, transform: "translateY(0)" }}
-            transition={{ duration: 0.55 }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.055] px-3.5 py-2 text-xs font-medium text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,.08)] backdrop-blur-xl"
-          >
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-white/10">
-              <Sparkles className="h-3.5 w-3.5 text-[#F5B800]" />
-            </span>
-            AI products + digital engineering &middot; Zimbabwe
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, transform: "translateY(24px)" }}
-            animate={{ opacity: 1, transform: "translateY(0)" }}
-            transition={{ duration: 0.65, delay: 0.06 }}
-            className="max-w-2xl text-balance text-[clamp(3.2rem,7vw,6.4rem)] font-semibold leading-[.92] tracking-[-.065em] text-white"
-          >
+    <section className="relative overflow-hidden bg-[#09090f] text-white">
+      <div className="pointer-events-none absolute inset-0 bg-hero-mesh" />
+      <div className={`${container} relative grid items-center gap-10 pb-16 pt-28 lg:grid-cols-[1fr_1fr] lg:gap-14 lg:pb-20 lg:pt-32`}>
+        <div>
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[.16em] text-[#d4a9ec]">
+            AI & Digital Engineering · Zimbabwe
+          </p>
+          <h1 className="text-[clamp(2.6rem,5.4vw,5rem)] font-semibold leading-[1.04] tracking-[-.05em]">
             Practical technology.
-            <br />
-            <span className="text-gradient">Built for Africa.</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, transform: "translateY(20px)" }}
-            animate={{ opacity: 1, transform: "translateY(0)" }}
-            transition={{ duration: 0.6, delay: 0.14 }}
-            className="mt-7 max-w-xl text-base leading-7 text-white/62 sm:text-lg"
-          >
-            Amaryllis Success is an AI product and digital engineering company
-            building practical technology for enterprise, agriculture and
-            construction.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, transform: "translateY(16px)" }}
-            animate={{ opacity: 1, transform: "translateY(0)" }}
-            transition={{ duration: 0.55, delay: 0.19 }}
-            className="mt-6 flex flex-wrap gap-2"
-          >
-            {CAPABILITIES.map((capability) => (
-              <span
-                key={capability}
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.045] px-3.5 py-2 text-xs font-medium text-white/65 backdrop-blur-xl"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#C2449F]" />
-                {capability}
-              </span>
-            ))}
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, transform: "translateY(18px)" }}
-            animate={{ opacity: 1, transform: "translateY(0)" }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="mt-9 flex flex-col gap-3 sm:flex-row"
-          >
-            <Link
-              href="/products"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#15131c] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_50px_rgba(255,255,255,.14)]"
-            >
-              Explore our products
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </Link>
-
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.055] px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-xl transition-[transform,background,border-color] duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.09]"
-            >
-              Start a conversation
-              <ArrowDownRight className="h-4 w-4" />
-            </Link>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            className="mt-12 grid max-w-xl grid-cols-3 gap-x-5 gap-y-6 border-t border-white/10 pt-7"
-          >
-            {STATS.map((stat) => (
-              <div key={stat.label}>
-                <div className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                  {stat.value}
-                </div>
-                <div className="mt-1 text-[10px] uppercase tracking-[.14em] text-white/38">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </motion.div>
+            <span className="mt-2 block text-gradient">Built for Africa.</span>
+          </h1>
+          <p className="mt-6 max-w-lg text-lg leading-8 text-[#d2cfd9]">
+            Intelligent AI products and expert engineering solutions
+            for enterprise, agriculture and construction.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Action href="/products" label="Explore our products" />
+            <Action href="/contact" label="Talk to our team" secondary />
+          </div>
+          <div className="mt-9 border-t border-white/15 pt-5">
+            <p className="text-sm font-medium text-[#c3bfcb]">
+              Explore our AI portfolio
+            </p>
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium">
+              <Link className="hover:underline focus-ring" href="/products/lexizw">LexiZW</Link>
+              <Link className="hover:underline focus-ring" href="/products/mudhumeni">Mudhumeni</Link>
+              <Link className="hover:underline focus-ring" href="/products/boq-generator">AutoBOQ</Link>
+              <Link className="hover:underline focus-ring" href="/products/amara">Amara</Link>
+            </div>
+          </div>
         </div>
-
-        {/* Visual: three image tiles in a grid (no overlaps) + AI products card below */}
-        <motion.div
-          initial={{ opacity: 0, transform: "translateY(24px)" }}
-          animate={{ opacity: 1, transform: "translateY(0)" }}
-          transition={{ duration: 0.8, delay: 0.12 }}
-          className="relative mx-auto w-full max-w-[590px]"
-        >
-          <div className="pointer-events-none absolute -bottom-6 right-10 h-28 w-28 rounded-full bg-[#7B2FBE]/20 blur-[70px]" />
-
-          <div className="grid h-[420px] grid-cols-2 grid-rows-2 gap-3 sm:h-[480px] lg:h-[500px]">
-            <HeroTile
-              src="/images/agriculture-hero.jpg"
-              alt="Smart agriculture and crop production"
-              label="Smart Agriculture"
-              sizes="(max-width: 1024px) 50vw, 30vw"
-              className="row-span-2"
-            />
-            <HeroTile
-              src="/images/it-hero.jpg"
-              alt="Digital engineering and enterprise technology"
-              label="Enterprise Tech"
-              sizes="(max-width: 1024px) 50vw, 30vw"
-              priority
-            />
-            <HeroTile
-              src="/images/construction-hero.jpg"
-              alt="Civil engineering and construction"
-              label="Construction"
-              sizes="(max-width: 1024px) 50vw, 30vw"
-            />
-          </div>
-
-          <div className="relative mt-3 rounded-2xl border border-white/15 bg-[#12111a]/95 p-4 shadow-[0_25px_80px_rgba(0,0,0,.45)] backdrop-blur-2xl">
-            <div className="mb-3 flex items-center justify-between">
-              <span className="text-[10px] font-semibold uppercase tracking-[.18em] text-white/45">
-                AI Products
-              </span>
-              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,.7)]" />
-            </div>
-
-            <div className="flex items-start gap-3">
-              <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.06]">
-                <BrainCircuit className="h-4 w-4 text-[#C2449F]" />
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {tiles.map((tile) => (
+            <Link
+              key={tile.name}
+              href={tile.href}
+              className={`group overflow-hidden rounded-2xl border border-[#35313f] bg-[#18151f] focus-ring ${tile.featured ? "sm:col-span-2" : ""}`}
+            >
+              <Photo
+                name={tile.name}
+                alt={tile.alt}
+                priority={tile.featured}
+                sizes={tile.featured ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 640px) 100vw, 25vw"}
+                className="!rounded-none"
+              />
+              <div className="flex items-center justify-between gap-3 px-4 py-3 text-sm font-medium">
+                <span>{tile.label}</span>
+                <ArrowUpRight size={17} className="shrink-0 text-[#d8a5f1]" aria-hidden="true" />
               </div>
-
-              <p className="text-sm font-medium leading-5 text-white">
-                Practical AI products built around real business and industry
-                problems.
-              </p>
-            </div>
-
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {["LexiZW", "Mudhumeni", "BOQ", "Amara"].map((product) => (
-                <span
-                  key={product}
-                  className="rounded-full border border-white/10 bg-white/[0.05] px-2 py-1 text-[9px] font-medium text-white/55"
-                >
-                  {product}
-                </span>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-      </div>
-
-      <div className="pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-[10px] uppercase tracking-[.22em] text-white/30 lg:flex">
-        <span className="h-px w-8 bg-white/20" />
-        Explore
-        <span className="h-px w-8 bg-white/20" />
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

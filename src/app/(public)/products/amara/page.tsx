@@ -1,4 +1,6 @@
+import { Photo } from "@/components/sections/home-design";
 import type { Metadata } from "next";
+import AmaraChat from "@/components/AmaraChat";
 import Link from "next/link";
 import { ArrowRight, Bot, Clock, Shield, Zap, BarChart3, Settings } from "lucide-react";
 import { AnimatedSection } from "@/components/sections/animated-section";
@@ -6,14 +8,14 @@ import { AnimatedSection } from "@/components/sections/animated-section";
 export const metadata: Metadata = {
   title: "Amara — AI Business Assistant | Amaryllis Success",
   description:
-    "Amara is Amaryllis's always-on AI assistant — answering questions, handling enquiries, and available 24/7. Also available as an enterprise deployment for your business.",
+    "Amara is Amaryllis's always-on AI assistant — answering questions, handling enquiries, and available subject to service availability. Also available as an enterprise deployment for your business.",
 };
 
 const CAPABILITIES = [
   { icon: Bot, title: "Natural Language Understanding", desc: "Amara understands plain language questions — no commands or keywords required." },
-  { icon: Clock, title: "24/7 Availability", desc: "Always on, at near-zero marginal cost per conversation — even at 2am." },
-  { icon: Shield, title: "No Third-Party Data Exposure", desc: "Conversations stay within the platform. No data sent to external AI services." },
-  { icon: Zap, title: "Instant Response", desc: "Sub-second responses to common enquiries — no hold times, no queues." },
+  { icon: Clock, title: "On-demand assistance", desc: "Ask questions when the assistant is available, or contact our team directly." },
+  { icon: Shield, title: "Privacy-aware handling", desc: "The website assistant uses an external AI provider. Avoid confidential or personal information." },
+  { icon: Zap, title: "Responsive assistance", desc: "Response time depends on service availability and query complexity." },
   { icon: BarChart3, title: "Conversation Analytics", desc: "Understand what your customers are asking most — valuable product and service intelligence." },
   { icon: Settings, title: "Enterprise Fine-Tuning", desc: "Train Amara on your own knowledge base for your business — products, FAQs, policies." },
 ];
@@ -21,14 +23,14 @@ const CAPABILITIES = [
 const ENTERPRISE_FEATURES = [
   "Fine-tuned on your product and service knowledge base",
   "Integrated with your existing systems via API",
-  "Full conversation history and audit trail",
-  "Handles 70% of routine enquiries without human intervention",
+  "Operational audit metadata and configurable enterprise controls",
+  "Assists with routine enquiries, subject to evaluation",
   "Seamless handoff to human agents for complex issues",
   "White-label deployment under your brand",
 ];
 
 const USE_CASES = [
-  { role: "🛒 Retail & E-commerce", desc: "Handle order enquiries, product questions, and returns automatically — 24/7." },
+  { role: "🛒 Retail & E-commerce", desc: "Handle order enquiries, product questions, and returns automatically — subject to service availability." },
   { role: "🏥 Healthcare", desc: "Answer appointment, service, and general health information queries at scale." },
   { role: "🏦 Financial Services", desc: "Respond to account, product, and eligibility questions without agent overhead." },
   { role: "🏢 Enterprise", desc: "Internal knowledge base assistant — give employees instant answers to HR, IT, and policy questions." },
@@ -41,16 +43,16 @@ export default function AmaraPage() {
     <>
       {/* ── Hero ─────────────────────────────────────────── */}
       <section className="relative pt-32 pb-20 overflow-hidden"
-        style={{ background: "radial-gradient(ellipse at 20% 50%, rgba(194,68,159,0.08) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(123,47,190,0.08) 0%, transparent 55%), #ffffff" }}>
+        style={{ background: "radial-gradient(ellipse at 20% 50%, rgba(194,68,159,0.08) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(123,47,190,0.08) 0%, transparent 55%), #080811" }}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
             <AnimatedSection>
               <Link href="/products" className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-purple hover:underline mb-6">
                 ← All Products
               </Link>
               <div className="flex items-center gap-3 mb-4">
                 <span className="text-5xl">🤖</span>
-                <span className="rounded-full bg-success/10 px-3 py-1 text-xs font-bold text-success">LIVE</span>
+                <span className="rounded-full bg-success/10 px-3 py-1 text-xs font-bold text-success">TRY AMARA</span>
               </div>
               <p className="text-sm font-semibold uppercase tracking-widest text-[#C2449F] mb-3">AI Assistant</p>
               <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl xl:text-6xl mb-4">
@@ -61,13 +63,13 @@ export default function AmaraPage() {
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed mb-6 max-w-lg">
                 Amara answers questions, handles enquiries, and connects visitors to the right
-                team — 24/7, at near-zero marginal cost. Live on this website right now.
+                team — subject to service availability. Try it on this website.
                 Also available as an enterprise deployment for your business.
               </p>
               <div className="rounded-xl border border-pink-200 bg-pink-50 px-5 py-4 mb-8 max-w-lg">
                 <p className="text-sm font-semibold text-[#C2449F] mb-1">💬 Try Amara now</p>
                 <p className="text-sm text-muted-foreground">
-                  Amara is live on this site — click the chat icon in the bottom right corner to start a conversation.
+                  Type your question directly into the interactive Amara chat. Responses depend on service availability.
                 </p>
               </div>
               <div className="flex flex-wrap gap-4">
@@ -79,65 +81,19 @@ export default function AmaraPage() {
                   Deploy Amara for My Business <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
-            </AnimatedSection>
 
-            {/* Right — chat UI mockup */}
-            <AnimatedSection delay={0.2} direction="left" className="hidden lg:block">
-              <div className="relative">
-                <div className="absolute -top-4 -right-4 h-full w-full rounded-3xl border border-pink-200 bg-pink-50/50" />
-                <div className="relative rounded-3xl border border-border bg-white shadow-card overflow-hidden">
-                  {/* Chat header */}
-                  <div className="flex items-center gap-3 px-6 py-4 border-b border-border"
-                    style={{ background: "linear-gradient(135deg,#7B2FBE 0%,#C2449F 100%)" }}>
-                    <div className="h-9 w-9 rounded-full bg-white/20 flex items-center justify-center text-lg">🤖</div>
-                    <div>
-                      <p className="font-bold text-white text-sm">Amara</p>
-                      <p className="text-white/70 text-xs">AI Assistant · Online</p>
-                    </div>
-                    <span className="ml-auto h-2 w-2 rounded-full bg-green-400 animate-pulse" />
-                  </div>
-                  {/* Chat messages */}
-                  <div className="p-5 space-y-4 bg-gray-50">
-                    <div className="flex gap-2">
-                      <div className="h-7 w-7 rounded-full bg-gradient-to-br from-brand-purple to-pink-500 flex items-center justify-center text-white text-xs flex-shrink-0">A</div>
-                      <div className="rounded-2xl rounded-tl-sm bg-white border border-border px-4 py-2.5 max-w-[80%] shadow-sm">
-                        <p className="text-sm text-foreground">Hi! I&apos;m Amara. How can I help you today?</p>
-                      </div>
-                    </div>
-                    <div className="flex gap-2 justify-end">
-                      <div className="rounded-2xl rounded-tr-sm px-4 py-2.5 max-w-[80%]"
-                        style={{ background: "linear-gradient(135deg,#7B2FBE,#C2449F)" }}>
-                        <p className="text-sm text-white">Tell me about LexiZW</p>
-                      </div>
-                    </div>
-                    <div className="flex gap-2">
-                      <div className="h-7 w-7 rounded-full bg-gradient-to-br from-brand-purple to-pink-500 flex items-center justify-center text-white text-xs flex-shrink-0">A</div>
-                      <div className="rounded-2xl rounded-tl-sm bg-white border border-border px-4 py-2.5 max-w-[80%] shadow-sm">
-                        <p className="text-sm text-foreground">LexiZW is Zimbabwe&apos;s first AI legal research tool — search case law and statutes in plain language...</p>
-                      </div>
-                    </div>
-                    <div className="flex gap-2 items-center">
-                      <div className="h-7 w-7 rounded-full bg-gradient-to-br from-brand-purple to-pink-500 flex items-center justify-center text-white text-xs flex-shrink-0">A</div>
-                      <div className="rounded-2xl rounded-tl-sm bg-white border border-border px-3 py-2.5 shadow-sm">
-                        <div className="flex gap-1">
-                          <span className="h-2 w-2 rounded-full bg-gray-300 animate-bounce" style={{ animationDelay: "0ms" }} />
-                          <span className="h-2 w-2 rounded-full bg-gray-300 animate-bounce" style={{ animationDelay: "150ms" }} />
-                          <span className="h-2 w-2 rounded-full bg-gray-300 animate-bounce" style={{ animationDelay: "300ms" }} />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  {/* Input */}
-                  <div className="flex gap-2 px-4 py-3 border-t border-border bg-white">
-                    <div className="flex-1 rounded-xl border border-border bg-muted px-4 py-2 text-sm text-muted-foreground">
-                      Type a message...
-                    </div>
-                    <button className="rounded-xl px-3 py-2 text-white text-sm"
-                      style={{ background: "linear-gradient(135deg,#7B2FBE,#C2449F)" }}>
-                      ↑
-                    </button>
-                  </div>
-                </div>
+              <Photo
+                name="amara"
+                alt="Amara AI assistant visual"
+                priority
+                className="mb-5"
+              />
+</AnimatedSection>
+
+            {/* Right — interactive Amara chat */}
+            <AnimatedSection delay={0.2} direction="left" className="min-w-0">
+              <div id="amara-chat" className="scroll-mt-28">
+                <AmaraChat inline />
               </div>
             </AnimatedSection>
           </div>
@@ -182,7 +138,7 @@ export default function AmaraPage() {
                 integrated with your systems, under your brand, with no third-party data exposure.
               </p>
               <p className="text-white/70 leading-relaxed mb-8">
-                70% of routine enquiries handled without human intervention. Your team focuses
+                Designed to assist with routine enquiries. Your team focuses
                 on complex, high-value interactions.
               </p>
               <Link

@@ -31,7 +31,7 @@ export default function ResearchSection() {
       {/* Background */}
       <div className="absolute inset-0">
         <Image
-          src="/images/it-hero.jpg"
+          src="/images/v1.1/researchmind.webp"
           alt="Technology research and infrastructure"
           fill
           quality={90}

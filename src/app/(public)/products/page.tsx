@@ -1,3 +1,4 @@
+import { Photo } from "@/components/sections/home-design";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
@@ -5,9 +6,9 @@ import { AnimatedSection } from "@/components/sections/animated-section";
 import { PRODUCTS } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Products | Amaryllis Success",
+  title: "Products",
   description:
-    "Five AI products built for Zimbabwe — LexiZW, Mudhumeni, BOQ Generator, ResearchMind, and Amara. Deployed, in use, and delivering results.",
+    "Explore Amaryllis Success AI products and development initiatives.",
 };
 
 const PRODUCT_DETAILS: Record<string, { capabilities: string[]; outcomes?: string[]; audience: string; note?: string }> = {
@@ -18,22 +19,22 @@ const PRODUCT_DETAILS: Record<string, { capabilities: string[]; outcomes?: strin
       "Case law summaries and precedent analysis",
       "Statute lookup and plain-language interpretation",
       "Citation generation",
-      "Secure — no data leaves your session",
+      "Review privacy terms before uploading confidential material",
     ],
   },
   mudhumeni: {
     audience: "Smallholder farmers, commercial farms, agricultural extension officers, agribusiness.",
     capabilities: [
       "Instant crop disease detection from a smartphone photo",
-      "Trained on 50,000+ images of Zimbabwean crops",
-      "Works on-device — no reliable internet required",
+      "AI-assisted crop identification",
+      "Check connectivity requirements in the application",
       "AI-driven yield prediction and soil analysis",
       "Irrigation scheduling advisory",
-      "Available in English and Shona",
+      "Language support varies by application feature",
     ],
     outcomes: [
-      "Up to 60% reduction in crop loss",
-      "3,000+ farmers across Mashonaland and Manicaland",
+      "Supports early identification of crop problems",
+      "Designed for farming needs in Zimbabwe",
     ],
   },
   "boq-generator": {
@@ -46,8 +47,8 @@ const PRODUCT_DETAILS: Record<string, { capabilities: string[]; outcomes?: strin
       "Built to Zimbabwe construction standards",
     ],
     outcomes: [
-      "BOQ preparation time reduced from 3 weeks to 2 days",
-      "Error rate dropped by 78%",
+      "Designed to accelerate BOQ preparation",
+      "Review quantities and rates before use",
     ],
   },
   researchmind: {
@@ -65,15 +66,34 @@ const PRODUCT_DETAILS: Record<string, { capabilities: string[]; outcomes?: strin
     audience: "Anyone visiting the Amaryllis platform. Also available as an enterprise deployment.",
     capabilities: [
       "Natural language answers about Amaryllis products and services",
-      "24/7 availability at near-zero marginal cost",
-      "Full conversation history",
-      "No third-party data exposure",
+      "Available subject to service health",
+      "Short-lived conversation context",
+      "Uses an external AI provider; do not submit confidential data",
       "Enterprise deployment available — fine-tuned on your knowledge base",
     ],
     outcomes: [
-      "70% of routine enquiries handled without human intervention",
+      "Designed to assist with routine enquiries",
     ],
   },
+};
+
+PRODUCT_DETAILS.inzwi = {
+  audience: "Researchers, developers and organisations working with African languages.",
+  capabilities: [
+    "African-language AI research and development",
+    "Planned multilingual application integration",
+    "Research and enterprise waitlist registration",
+  ],
+  note: "In development — join the waitlist for updates.",
+};
+
+const productImages: Record<string, string> = {
+  lexizw: "lexizw",
+  mudhumeni: "mudhumeni",
+  "boq-generator": "autoboq",
+  researchmind: "researchmind",
+  amara: "amara",
+  inzwi: "inzwi",
 };
 
 export default function ProductsPage() {
@@ -93,7 +113,7 @@ export default function ProductsPage() {
               <span className="text-flame">Work That Matters</span>
             </h1>
             <p className="mx-auto max-w-2xl text-xl text-muted-foreground leading-relaxed">
-              Amaryllis Success owns and operates five AI products — each addressing a real,
+              Amaryllis Success develops a portfolio of AI products — each addressing a real,
               specific problem faced by professionals, farmers, builders, researchers, and
               businesses across Zimbabwe.
             </p>
@@ -110,7 +130,7 @@ export default function ProductsPage() {
 
             return (
               <AnimatedSection key={product.id} delay={0.05}>
-                <div className="rounded-3xl border border-border bg-gradient-to-br from-white to-primary-50/30 p-8 lg:p-10 hover:shadow-card transition-all">
+                <div className="rounded-3xl border border-[#35313f] bg-[#18151f] p-5 sm:p-8 lg:p-10 hover:shadow-card transition-all">
                   <div className={`grid grid-cols-1 lg:grid-cols-2 gap-10 items-start ${!isEven ? "lg:grid-flow-dense" : ""}`}>
 
                     {/* Left — info */}
@@ -120,13 +140,19 @@ export default function ProductsPage() {
                         <product.icon className="h-8 w-8" style={{ color: product.color }} strokeWidth={2} />
                         </div>
                         <div>
-                          <div className="flex items-center gap-3 mb-1">
+                          <div className="flex flex-wrap items-center gap-2 mb-1">
                             <h2 className="text-2xl font-extrabold text-foreground">{product.label}</h2>
-                            {product.status === "live" && (
-                              <span className="rounded-full bg-success/10 px-3 py-1 text-xs font-bold text-success">LIVE</span>
+                            {product.id === "boq-generator" && (
+                              <span className="rounded-full bg-[#3c2d1b] px-3 py-1 text-xs font-semibold text-[#ffd18d]">
+                                Temporarily unavailable
+                              </span>
                             )}
+                            {product.status === "live" && product.id !== "boq-generator" && (
+                              <span className="rounded-full bg-success/10 px-3 py-1 text-xs font-bold text-[#9be7b8]">LIVE</span>
+                            )}
+                            {product.status === "coming-soon" && <span className="rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-300">IN DEVELOPMENT</span>}
                             {product.status === "beta" && (
-                              <span className="rounded-full bg-info/10 px-3 py-1 text-xs font-bold text-info">REVAMP IN PROGRESS</span>
+                              <span className="rounded-full bg-info/10 px-3 py-1 text-xs font-bold text-[#a5d6ff]">REVAMP IN PROGRESS</span>
                             )}
                           </div>
                           <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: product.color }}>
@@ -135,7 +161,7 @@ export default function ProductsPage() {
                         </div>
                       </div>
 
-                      <p className="text-lg font-semibold text-brand-purple italic mb-3">
+                      <p className="text-lg font-semibold text-[#d8a5f1] mb-3">
                         {product.tagline}
                       </p>
                       <p className="text-muted-foreground leading-relaxed mb-5">
@@ -147,16 +173,16 @@ export default function ProductsPage() {
 
                       {detail?.note && (
                         <div className="rounded-xl border border-info/20 bg-info/5 px-4 py-3 mb-6">
-                          <p className="text-sm text-info font-medium">{detail.note}</p>
+                          <p className="text-sm text-[#a5d6ff] font-medium">{detail.note}</p>
                         </div>
                       )}
 
                       {/* Outcomes */}
                       {detail?.outcomes && (
                         <div className="rounded-xl border border-success/20 bg-success/5 px-4 py-4 mb-6">
-                          <p className="text-xs font-bold uppercase tracking-widest text-success mb-2">Outcomes</p>
+                          <p className="text-xs font-bold uppercase tracking-widest text-[#9be7b8] mb-2">Outcomes</p>
                           {detail.outcomes.map((o) => (
-                            <div key={o} className="flex items-center gap-2 text-sm text-success font-medium">
+                            <div key={o} className="flex items-center gap-2 text-sm text-[#9be7b8] font-medium">
                               <CheckCircle2 className="h-4 w-4 flex-shrink-0" />
                               {o}
                             </div>
@@ -165,17 +191,24 @@ export default function ProductsPage() {
                       )}
 
                       <Link
-                        href={product.id === "researchmind" ? "/contact" : product.href}
+                        href={product.href}
                         className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-sm hover:shadow-glow hover:scale-105 transition-all"
                         style={{ background: "linear-gradient(135deg, #7B2FBE 0%, #C2449F 60%, #F5821F 100%)" }}
                       >
-                        {product.ctaLabel} <ArrowRight className="h-4 w-4" />
+                        {product.id === "boq-generator" ? "Learn about AutoBOQ" : product.ctaLabel} <ArrowRight className="h-4 w-4" />
                       </Link>
                     </div>
 
                     {/* Right — capabilities */}
                     <div className={!isEven ? "lg:col-start-1 lg:row-start-1" : ""}>
-                      <div className="rounded-2xl border border-border bg-white p-6 shadow-sm">
+                      {productImages[product.id] && (
+                        <Photo
+                          name={productImages[product.id]}
+                          alt={product.label + " illustrative concept"}
+                          className="mb-5"
+                        />
+                      )}
+                      <div className="rounded-2xl border border-[#35313f] bg-[#101019] p-5 sm:p-6">
                         <p className="text-xs font-bold uppercase tracking-widest text-brand-purple mb-4">
                           Key Capabilities
                         </p>

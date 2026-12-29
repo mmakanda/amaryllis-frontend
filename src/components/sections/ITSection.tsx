@@ -26,7 +26,7 @@ export default function ITSection() {
       {/* Background */}
       <div className="absolute inset-0">
         <Image
-          src="/images/it-hero.jpg"
+          src="/images/v1.1/managed-services.webp"
           alt="IT Infrastructure"
           fill
           quality={90}

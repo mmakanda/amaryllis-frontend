@@ -8,10 +8,12 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   const companyLinks = [
-    { label: "About Us", href: "/#about" },
+    { label: "About Us", href: "/about" },
     { label: "Our Products", href: "/products" },
-    { label: "Services", href: "/managed-services" },
-    { label: "Testimonials", href: "/#testimonials" },
+    { label: "Enterprise IT & AI", href: "/it-consultancy" },
+    { label: "Smart Agriculture", href: "/agriculture" },
+    { label: "Construction", href: "/construction" },
+    { label: "Managed Services", href: "/managed-services" },
     { label: "Contact Us", href: "/contact" },
   ];
 
@@ -26,8 +28,8 @@ export function Footer() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <div className="glass-strong rounded-[2rem] p-7 md:p-9 lg:p-10">
+      <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="rounded-3xl border border-[#35313f] bg-[#18151f] p-7 md:p-9 lg:p-10">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
             <div>
               <Link
@@ -45,11 +47,11 @@ export function Footer() {
                 </div>
                 <div className="leading-tight">
                   <p className="text-lg font-bold text-white">Amaryllis</p>
-                  <p className="-mt-0.5 text-xs text-white/45">Success</p>
+                  <p className="-mt-0.5 text-xs text-[#bcb6c7]">Success</p>
                 </div>
               </Link>
 
-              <p className="max-w-sm text-sm leading-relaxed text-white/55">
+              <p className="max-w-sm text-sm leading-relaxed text-[#c3bfcb]">
                 Building AI-powered products and delivering expert services
                 across agriculture, construction, and digital transformation
                 in Zimbabwe.
@@ -67,7 +69,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h3 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/35">
+              <h3 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#d8a5f1]">
                 Our Products
               </h3>
 
@@ -76,7 +78,7 @@ export function Footer() {
                   <li key={product.id}>
                     <Link
                       href={product.href}
-                      className="focus-ring group flex w-fit items-center gap-2 rounded-lg py-1 text-sm text-white/55 transition-colors hover:text-white"
+                      className="focus-ring group flex w-fit items-center gap-2 rounded-lg py-1 text-sm text-[#c3bfcb] transition-colors hover:text-white"
                     >
                       <product.icon
                         className="h-4 w-4 shrink-0"
@@ -93,7 +95,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h3 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/35">
+              <h3 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#d8a5f1]">
                 Company
               </h3>
 
@@ -102,7 +104,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="focus-ring inline-block rounded-lg py-1 text-sm text-white/55 transition-colors hover:text-white"
+                      className="focus-ring inline-block rounded-lg py-1 text-sm text-[#c3bfcb] transition-colors hover:text-white"
                     >
                       {link.label}
                     </Link>
@@ -112,14 +114,14 @@ export function Footer() {
             </div>
 
             <div>
-              <h3 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/35">
+              <h3 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#d8a5f1]">
                 Contact
               </h3>
 
               <ul className="space-y-3">
                 <li className="flex items-start gap-2.5">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-orange" />
-                  <span className="text-sm leading-relaxed text-white/55">
+                  <span className="text-sm leading-relaxed text-[#c3bfcb]">
                     {BRAND.address}
                     <br />
                     {BRAND.city}
@@ -130,7 +132,7 @@ export function Footer() {
                   <Mail className="h-4 w-4 shrink-0 text-brand-orange" />
                   <a
                     href={`mailto:${BRAND.email}`}
-                    className="focus-ring break-all rounded text-sm text-white/55 transition-colors hover:text-white"
+                    className="focus-ring break-all rounded text-sm text-[#c3bfcb] transition-colors hover:text-white"
                   >
                     {BRAND.email}
                   </a>
@@ -140,17 +142,17 @@ export function Footer() {
                   <Phone className="h-4 w-4 shrink-0 text-brand-orange" />
                   <a
                     href={`tel:${BRAND.phone1.replace(/\s/g, "")}`}
-                    className="focus-ring rounded text-sm text-white/55 transition-colors hover:text-white"
+                    className="focus-ring rounded text-sm text-[#c3bfcb] transition-colors hover:text-white"
                   >
                     {BRAND.phone1}
                   </a>
                 </li>
 
                 <li className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 shrink-0 text-white/25" />
+                  <Phone className="h-4 w-4 shrink-0 text-[#bcb6c7]" />
                   <a
                     href={`tel:${BRAND.phone2.replace(/\s/g, "")}`}
-                    className="focus-ring rounded text-sm text-white/55 transition-colors hover:text-white"
+                    className="focus-ring rounded text-sm text-[#c3bfcb] transition-colors hover:text-white"
                   >
                     {BRAND.phone2}
                   </a>
@@ -158,7 +160,7 @@ export function Footer() {
 
                 <li className="flex items-start gap-2.5">
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-orange" />
-                  <div className="space-y-0.5 text-sm text-white/55">
+                  <div className="space-y-0.5 text-sm text-[#c3bfcb]">
                     <p>{BRAND.hours.weekdays}</p>
                     <p>{BRAND.hours.saturday}</p>
                     <p>{BRAND.hours.sunday}</p>
@@ -170,24 +172,14 @@ export function Footer() {
 
           <div className="mt-10 border-t border-white/10 pt-6">
             <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
-              <p className="text-xs text-white/30">
+              <p className="text-xs text-[#bcb6c7]">
                 © {year} Amaryllis Success Private Limited. All rights
                 reserved.
               </p>
 
               <div className="flex items-center gap-4">
-                <span className="text-xs text-white/25">Harare, Zimbabwe</span>
-                <span
-                  className="h-3 w-px bg-white/15"
-                  role="separator"
-                  aria-hidden="true"
-                />
-                <Link
-                  href="/admin"
-                  className="focus-ring rounded text-xs text-white/25 transition-colors hover:text-white/60"
-                >
-                  Admin
-                </Link>
+                <span className="text-xs text-[#bcb6c7]">Harare, Zimbabwe</span>
+
               </div>
             </div>
           </div>

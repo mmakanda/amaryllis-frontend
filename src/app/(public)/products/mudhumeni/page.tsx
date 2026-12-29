@@ -1,3 +1,4 @@
+import { Photo } from "@/components/sections/home-design";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ExternalLink, Camera, Wifi, BarChart3, Droplets, CheckCircle2, Globe } from "lucide-react";
@@ -6,23 +7,23 @@ import { AnimatedSection } from "@/components/sections/animated-section";
 export const metadata: Metadata = {
   title: "Mudhumeni — Precision Farming AI | Amaryllis Success",
   description:
-    "AI crop disease detection and precision farming for Zimbabwean farmers. Instant diagnosis from a smartphone photo. Works on-device — no internet required.",
+    "AI-assisted crop identification and precision farming tools for Zimbabwean farmers.",
 };
 
 const CAPABILITIES = [
-  { icon: Camera, title: "Instant Disease Detection", desc: "Point your phone at a crop and get a diagnosis in seconds — trained on 50,000+ images of Zimbabwean crops." },
-  { icon: Wifi, title: "Works Offline", desc: "On-device AI model runs without reliable internet — built for rural Zimbabwean conditions." },
+  { icon: Camera, title: "Instant Disease Detection", desc: "Point your phone at a crop and get a diagnosis in seconds." },
+  { icon: Wifi, title: "Connectivity", desc: "Check feature connectivity requirements in the application." },
   { icon: BarChart3, title: "Yield Prediction", desc: "AI-driven yield forecasting based on soil conditions, weather patterns, and crop stage." },
   { icon: Droplets, title: "Irrigation Scheduling", desc: "Predictive irrigation advisory to reduce water waste and prevent crop stress." },
   { icon: CheckCircle2, title: "Soil Analysis", desc: "Interpret soil data to recommend optimal fertiliser application and planting schedules." },
-  { icon: Globe, title: "Shona & English", desc: "Available in both Shona and English — built for Zimbabwean farmers, in their language." },
+  { icon: Globe, title: "Language support", desc: "Check available languages for each feature in the application." },
 ];
 
 const OUTCOMES = [
-  { stat: "60%", label: "Reduction in crop loss" },
-  { stat: "3,000+", label: "Farmers using the app" },
-  { stat: "2", label: "Provinces covered" },
-  { stat: "50K+", label: "Training images" },
+  { stat: "Crop", label: "Identification" },
+  { stat: "Yield", label: "Forecasting" },
+  { stat: "Water", label: "Scheduling" },
+  { stat: "Soil", label: "Advisory" },
 ];
 
 const USE_CASES = [
@@ -37,9 +38,9 @@ export default function MudhumeniPage() {
     <>
       {/* ── Hero ─────────────────────────────────────────── */}
       <section className="relative pt-32 pb-20 overflow-hidden"
-        style={{ background: "radial-gradient(ellipse at 20% 50%, rgba(22,163,74,0.08) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(245,130,31,0.08) 0%, transparent 55%), #ffffff" }}>
+        style={{ background: "radial-gradient(ellipse at 20% 50%, rgba(22,163,74,0.08) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(245,130,31,0.08) 0%, transparent 55%), #080811" }}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
             <AnimatedSection>
               <Link href="/products" className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-purple hover:underline mb-6">
                 ← All Products
@@ -56,8 +57,7 @@ export default function MudhumeniPage() {
                 AI for the Zimbabwean farmer — in the field, on the phone.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-lg">
-                Point your phone at a crop and get an instant disease diagnosis. Built on
-                50,000+ images of Zimbabwean crops. Works on-device — no reliable internet required.
+                Use AI-assisted crop identification and farming advisory tools. Verify recommendations with qualified agricultural professionals.
               </p>
               <div className="flex flex-wrap gap-4">
                 <a
@@ -70,7 +70,7 @@ export default function MudhumeniPage() {
                   Explore Mudhumeni <ExternalLink className="h-4 w-4" />
                 </a>
                 <Link
-                  href="/contact"
+                  href="/contact?subject=Mudhumeni%20Partnership"
                   className="inline-flex items-center gap-2 rounded-xl border-2 px-7 py-3.5 text-base font-semibold transition-all hover:bg-green-50"
                   style={{ borderColor: "#16A34A", color: "#16A34A" }}
                 >
@@ -80,11 +80,24 @@ export default function MudhumeniPage() {
             </AnimatedSection>
 
             {/* Right — outcomes */}
-            <AnimatedSection delay={0.2} direction="left" className="hidden lg:block">
+            <AnimatedSection delay={0.2} direction="left" className="min-w-0 space-y-5">
+              <Photo
+                name="mudhumeni"
+                alt="Illustration of agricultural AI"
+                priority
+                className="mb-5"
+              />
+              <details className="rounded-2xl border border-white/15 bg-[#18151f] p-5">
+                <summary className="cursor-pointer text-sm font-semibold text-[#d8a5f1]">
+                  View illustrative example
+                </summary>
+                <div className="mt-5">
+
+
               <div className="relative">
                 <div className="absolute -top-4 -right-4 h-full w-full rounded-3xl border border-green-200 bg-green-50/50" />
                 <div className="relative rounded-3xl border border-border bg-white shadow-card p-8">
-                  <p className="text-xs font-bold uppercase tracking-widest text-[#16A34A] mb-6">Live Results</p>
+                  <p className="text-xs font-bold uppercase tracking-widest text-[#16A34A] mb-6">Example capabilities</p>
                   <div className="grid grid-cols-2 gap-4 mb-6">
                     {OUTCOMES.map((o) => (
                       <div key={o.label} className="rounded-2xl bg-green-50 border border-green-100 p-4 text-center">
@@ -101,7 +114,10 @@ export default function MudhumeniPage() {
                   </div>
                 </div>
               </div>
-            </AnimatedSection>
+
+                </div>
+              </details>
+</AnimatedSection>
           </div>
         </div>
       </section>
@@ -171,7 +187,7 @@ export default function MudhumeniPage() {
                 Explore Mudhumeni <ExternalLink className="h-4 w-4" />
               </a>
               <Link
-                href="/contact"
+                href="/contact?subject=Mudhumeni%20Partnership"
                 className="rounded-xl border-2 border-white/50 px-8 py-3.5 text-base font-semibold text-white hover:bg-white/10 transition-colors"
               >
                 Talk to Our Team

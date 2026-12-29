@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Providers } from "@/components/providers";
-import AmaraChat from "@/components/AmaraChat";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -39,9 +38,9 @@ export const metadata: Metadata = {
       "Amaryllis Success builds AI-powered products and delivers expert services across agriculture, construction, and digital transformation in Zimbabwe.",
     images: [
       {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
+        url: "/images/logo.jpeg",
+        width: 1052,
+        height: 1080,
         alt: "Amaryllis Success — AI Products & Expert Services",
       },
     ],
@@ -51,9 +50,9 @@ export const metadata: Metadata = {
     title: "Amaryllis Success | AI Products & Expert Services — Zimbabwe",
     description:
       "Amaryllis Success builds AI-powered products and delivers expert services across agriculture, construction, and digital transformation in Zimbabwe.",
-    images: ["/og-image.jpg"],
+    images: ["/images/logo.jpeg"],
   },
-  icons: { icon: "/favicon.ico" },
+  icons: { icon: "/images/logo.jpeg" },
 };
 
 export const viewport: Viewport = {
@@ -72,7 +71,6 @@ export default function RootLayout({
       <body className="font-sans antialiased bg-midnight-900 text-white min-h-screen">
         <Providers>
           {children}
-          <AmaraChat />
           <Analytics />
           <SpeedInsights />
         </Providers>

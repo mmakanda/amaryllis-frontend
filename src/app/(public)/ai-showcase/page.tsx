@@ -1,3 +1,4 @@
+import { Photo } from "@/components/sections/home-design";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Bot } from "lucide-react";
@@ -16,8 +17,8 @@ const CASES = [
     icon: "🌾",
     title: "Mudhumeni — Crop Disease Detection",
     problem: "Farmers lose 20–40% of yields to diseases and pests that are identified too late for effective intervention.",
-    solution: "A computer-vision model trained on 50,000+ images of Zimbabwean crop diseases runs on-device, giving instant diagnosis from a smartphone photo.",
-    outcome: "Up to 60% reduction in crop loss. 3,000+ farmers using the app across Mashonaland and Manicaland.",
+    solution: "AI-assisted crop identification from a smartphone photo.",
+    outcome: "Designed to support early agricultural advisory.",
     tech: ["Computer Vision (ResNet-50)", "React Native app", "Offline-first SQLite", "FastAPI backend"],
   },
   {
@@ -39,7 +40,7 @@ const CASES = [
     title: "Automated BOQ Generation",
     problem: "Preparing a Bill of Quantities manually from engineering drawings takes 2–3 weeks and is prone to costly errors.",
     solution: "A document-intelligence pipeline extracts dimensions and materials from PDF drawings, then generates a structured BOQ using an LLM with domain-specific fine-tuning.",
-    outcome: "BOQ preparation time reduced from 3 weeks to 2 days. Error rate dropped by 78%.",
+    outcome: "Designed to support BOQ preparation and professional review.",
     tech: ["GPT-4V / LLaMA 3 Vision", "LayoutLM document AI", "Python extraction pipeline", "Excel/PDF output"],
   },
   {
@@ -61,7 +62,7 @@ const CASES = [
     title: "Enterprise AI Chatbot (Amara)",
     problem: "Businesses waste hours answering repetitive customer enquiries. Support teams are overloaded with routine questions.",
     solution: "A self-hosted Mistral 7B model fine-tuned on the client's product knowledge base, deployed as a secure API with full conversation history — no third-party data exposure.",
-    outcome: "70% of routine enquiries handled without human intervention. 24/7 availability at near-zero marginal cost.",
+    outcome: "Designed to assist with routine enquiries.",
     tech: ["Mistral 7B / LLaMA 3", "LangChain orchestration", "FastAPI + WebSockets", "Ollama self-host"],
   },
   {
@@ -81,17 +82,18 @@ export default function AIShowcasePage() {
   return (
     <>
       {/* Hero */}
-      <section className="pt-28 pb-16 bg-hero-mesh overflow-hidden">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+      <section className="relative isolate overflow-hidden bg-[#191126] pb-16 pt-28 text-white lg:pb-20 lg:pt-32">
+        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-5 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8 xl:px-10">
+          <div className="min-w-0">
           <div className="mb-6 inline-flex items-center justify-center rounded-2xl bg-white shadow-card border border-border p-4">
-            <Bot className="h-10 w-10 text-brand-purple" />
+            <Bot className="h-10 w-10 text-[#d8a5f1]" />
           </div>
           <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-brand-orange">AI at Amaryllis</p>
           <h1 className="mb-4 text-4xl font-extrabold sm:text-5xl lg:text-6xl">
             Real AI.{" "}
             <span className="text-flame">Real Impact.</span>
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10">
+          <p className="text-lg text-[#d3d0dc] max-w-xl mb-10">
             We deploy open-source AI across all three of our pillars — not as a gimmick, but as a practical tool that solves specific, measurable problems.
           </p>
           <Link href="/contact?subject=AI+Project+Enquiry"
@@ -99,6 +101,12 @@ export default function AIShowcasePage() {
             style={{ background: "linear-gradient(135deg,#7B2FBE 0%,#C2449F 60%,#F5821F 100%)" }}>
             Discuss an AI Project <ArrowRight className="h-4 w-4" />
           </Link>
+        </div>
+          <Photo
+            name="ai-solutions"
+            alt="Illustration of artificial intelligence development"
+            priority
+          />
         </div>
       </section>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { Photo } from "@/components/sections/home-design";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Globe, Code2, BookOpen, Zap, Shield, Users } from "lucide-react";
@@ -8,12 +9,12 @@ import { AnimatedSection } from "@/components/sections/animated-section";
 const LANGUAGES = [
   { flag: "🇿🇼", name: "Shona", status: "active", note: "Corpus collection & cleaning underway" },
   { flag: "🇿🇼", name: "Ndebele", status: "active", note: "In scope — data collection starting" },
-  { flag: "🌍", name: "Swahili", status: "planned", note: "Planned — Q3 2026" },
-  { flag: "🌍", name: "Zulu", status: "planned", note: "Planned — Q3 2026" },
-  { flag: "🌍", name: "Yoruba", status: "planned", note: "Planned — Q4 2026" },
-  { flag: "🇫🇷", name: "French", status: "planned", note: "ATS school curriculum — Q4 2026" },
-  { flag: "🇨🇳", name: "Chinese (Mandarin)", status: "planned", note: "ATS school curriculum — Q4 2026" },
-  { flag: "🇪🇸", name: "Spanish", status: "planned", note: "ATS school curriculum — Q4 2026" },
+  { flag: "🌍", name: "Swahili", status: "planned", note: "Planned — timing to be confirmed" },
+  { flag: "🌍", name: "Zulu", status: "planned", note: "Planned — timing to be confirmed" },
+  { flag: "🌍", name: "Yoruba", status: "planned", note: "Planned — timing to be confirmed" },
+  { flag: "🇫🇷", name: "French", status: "planned", note: "Planned — timing to be confirmed" },
+  { flag: "🇨🇳", name: "Chinese (Mandarin)", status: "planned", note: "Planned — timing to be confirmed" },
+  { flag: "🇪🇸", name: "Spanish", status: "planned", note: "Planned — timing to be confirmed" },
 ];
 
 const CAPABILITIES = [
@@ -50,19 +51,17 @@ export default function InzwiPage() {
 
   async function handleWaitlist(e: React.FormEvent) {
     e.preventDefault();
-    if (!email) return;
+    if (!email || status === "loading" || status === "success") return;
     setStatus("loading");
     try {
-      await fetch("https://formsubmit.co/makandamichael@gmail.com", {
+      const response = await fetch("/api/service/waitlist", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          email,
-          subject: `Inzwi LLM Waitlist — ${type === "researcher" ? "Researcher" : "Enterprise"}`,
-          message: `New Inzwi waitlist signup:\nEmail: ${email}\nType: ${type === "researcher" ? "Researcher / Academic" : "Enterprise Client"}`,
-          _captcha: "false",
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, product: "inzwi", segment: type }),
+        signal: AbortSignal.timeout(32_000),
       });
+      const data = await response.json();
+      if (!response.ok || data.success !== true) throw new Error("Waitlist not confirmed");
       setStatus("success");
       setEmail("");
     } catch {
@@ -80,7 +79,7 @@ export default function InzwiPage() {
           style={{ background: "radial-gradient(circle, #F5821F, #7C3AED)" }} />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
             <AnimatedSection>
               <Link href="/products" className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/50 hover:text-white mb-6 transition-colors">
                 ← All Products
@@ -119,7 +118,7 @@ export default function InzwiPage() {
                   {(["researcher", "enterprise"] as const).map((t) => (
                     <button
                       key={t}
-                      onClick={() => setType(t)}
+                      type="button" aria-pressed={type === t} disabled={status === "loading" || status === "success"} onClick={() => setType(t)}
                       className={`flex-1 rounded-xl px-4 py-2 text-xs font-semibold transition-all ${
                         type === t
                           ? "bg-[#7C3AED] text-white"
@@ -133,7 +132,7 @@ export default function InzwiPage() {
 
                 <form onSubmit={handleWaitlist} className="flex gap-3">
                   <input
-                    type="email"
+                    type="email" aria-label="Email address" autoComplete="email" maxLength={255}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
@@ -141,7 +140,7 @@ export default function InzwiPage() {
                     className="flex-1 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 focus:border-[#7C3AED]"
                   />
                   <button
-                    type="submit"
+                    type="submit" aria-label="Join Inzwi waitlist"
                     disabled={status === "loading" || status === "success"}
                     className="rounded-xl px-5 py-3 text-sm font-semibold text-white transition-all hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed flex-shrink-0"
                     style={{ background: "linear-gradient(135deg,#7C3AED,#C2449F)" }}
@@ -150,16 +149,23 @@ export default function InzwiPage() {
                   </button>
                 </form>
                 {status === "success" && (
-                  <p className="mt-2 text-xs text-[#A78BFA]">✓ You&apos;re on the list — we&apos;ll be in touch.</p>
+                  <p role="status" className="mt-2 text-xs text-[#A78BFA]">✓ You&apos;re on the list — we&apos;ll be in touch.</p>
                 )}
                 {status === "error" && (
-                  <p className="mt-2 text-xs text-red-400">Something went wrong — try again.</p>
+                  <p role="status" className="mt-2 text-xs text-red-400">Something went wrong — try again.</p>
                 )}
               </div>
             </AnimatedSection>
 
             {/* Right — language grid */}
-            <AnimatedSection delay={0.2} direction="left" className="hidden lg:block">
+            <AnimatedSection delay={0.2} direction="left" className="min-w-0 space-y-5">
+              <Photo
+                name="inzwi"
+                alt="Illustration of African-language research"
+                priority
+                className="mb-5"
+              />
+
               <div className="rounded-3xl border border-white/10 bg-white/5 p-8">
                 <p className="text-xs font-bold uppercase tracking-widest text-[#A78BFA] mb-6">
                   Languages in Scope
@@ -396,7 +402,7 @@ export default function InzwiPage() {
             </p>
             <form onSubmit={handleWaitlist} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mb-4">
               <input
-                type="email"
+                type="email" aria-label="Email address" autoComplete="email" maxLength={255}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
@@ -404,7 +410,7 @@ export default function InzwiPage() {
                 className="flex-1 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50"
               />
               <button
-                type="submit"
+                type="submit" aria-label="Join Inzwi waitlist"
                 disabled={status === "loading" || status === "success"}
                 className="rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all hover:scale-105 disabled:opacity-60 flex-shrink-0 inline-flex items-center gap-2"
                 style={{ background: "linear-gradient(135deg,#7C3AED,#C2449F)" }}

@@ -16,7 +16,7 @@ const UNITS = [
     icon: "🤖",
     name: "AI & Digital Products",
     color: "#7B2FBE",
-    desc: "We own and operate five deployed AI products — LexiZW, Mudhumeni, BOQ Generator, ResearchMind, and Amara. Built in-house, serving real users across Zimbabwe today.",
+    desc: "We develop AI products including LexiZW, Mudhumeni, AutoBOQ and Amara, with ResearchMind and Inzwi in development.",
   },
   {
     number: "02",
@@ -50,17 +50,17 @@ const UNITS = [
 
 const VALUES = [
   { icon: "🎯", title: "Built for Context", desc: "Every product and service is designed for Zimbabwean conditions — infrastructure constraints, regulatory realities, and market dynamics included." },
-  { icon: "⚡", title: "Bias for Action", desc: "We ship. LexiZW, Mudhumeni, BOQ Generator — all built, deployed, and in use. We learn by doing, not by planning in perpetuity." },
-  { icon: "🔬", title: "Evidence-Driven", desc: "Our outcomes are measurable. 60% crop loss reduction. 85% faster BOQs. 78% fewer errors. We build to deliver results, not demos." },
+  { icon: "⚡", title: "Bias for Action", desc: "We ship. LexiZW, Mudhumeni, AutoBOQ — all built, deployed, and in use. We learn by doing, not by planning in perpetuity." },
+  { icon: "🔬", title: "Evidence-Driven", desc: "We aim to measure outcomes and validate product performance before publishing claims." },
   { icon: "🤝", title: "Long-Term Partnerships", desc: "We don't parachute in and disappear. Our relationships with clients are built for the long term — support, iteration, and growth together." },
 ];
 
 const TIMELINE = [
   { year: "2022", event: "Amaryllis Success founded in Harare, Zimbabwe. Initial focus on agricultural advisory and civil construction services." },
-  { year: "2023", event: "Mudhumeni launched — AI crop disease detection app built for Zimbabwean farmers. First 500 farmers onboarded across Mashonaland." },
-  { year: "2024", event: "BOQ Generator deployed, cutting BOQ preparation from 3 weeks to 2 days for construction clients. Amaryllis expands into IT consultancy." },
-  { year: "2025", event: "LexiZW launched — Zimbabwe's first AI legal research assistant. ResearchMind and Amara deployed. Amaryllis completes rebrand as a 5-unit AI products company." },
-  { year: "2026", event: "Mudhumeni reaches 3,000+ farmers. Full product portfolio live. Enterprise IT and Managed Services unit formalised. Expansion beyond Zimbabwe being planned." },
+  { year: "2023", event: "Mudhumeni launched — AI crop disease detection app built for Zimbabwean farmers. " },
+  { year: "2024", event: "AutoBOQ deployed, for construction clients. Amaryllis expands into IT consultancy." },
+  { year: "2025", event: "LexiZW launched — AI legal research for Zimbabwe. ResearchMind and Amara deployed. Amaryllis completes rebrand as a 5-unit AI products company." },
+  { year: "2026", event: "Product portfolio continues to evolve. Enterprise IT and Managed Services unit formalised. Expansion beyond Zimbabwe being planned." },
 ];
 
 export default function AboutPage() {
@@ -103,14 +103,14 @@ export default function AboutPage() {
                 </p>
                 <p>
                   So we started building our own. Mudhumeni for farmers who needed crop disease
-                  detection that worked without reliable internet. BOQ Generator for construction
+                  detection that worked without reliable internet. AutoBOQ for construction
                   teams spending weeks on documents that AI could handle in hours. LexiZW for
                   legal professionals navigating a corpus of Zimbabwean case law that had never
                   been made searchable before.
                 </p>
                 <p>
                   Today we operate across agriculture, construction, and digital technology —
-                  with five AI products deployed in the field and a team that understands
+                  with a portfolio of AI products and development initiatives and a team that understands
                   Zimbabwe&apos;s infrastructure, regulations, and market realities from the
                   ground up.
                 </p>
@@ -125,12 +125,10 @@ export default function AboutPage() {
             <AnimatedSection delay={0.15} direction="left">
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { stat: "5", label: "AI Products Live", color: "#7B2FBE" },
-                  { stat: "3,000+", label: "Farmers Reached", color: "#16A34A" },
-                  { stat: "50+", label: "Projects Delivered", color: "#D97706" },
-                  { stat: "4+", label: "Years Operating", color: "#C2449F" },
-                  { stat: "85%", label: "Faster BOQs", color: "#0284C7" },
-                  { stat: "60%", label: "Crop Loss Reduction", color: "#16A34A" },
+                  { stat: "AI", label: "Digital Products", color: "#7B2FBE" },
+                  { stat: "Agri", label: "Agriculture", color: "#16A34A" },
+                  { stat: "Civil", label: "Infrastructure", color: "#D97706" },
+                  { stat: "IT", label: "Enterprise Services", color: "#C2449F" },
                 ].map((item) => (
                   <div key={item.label}
                     className="rounded-2xl border border-border bg-gradient-to-b from-primary-50/30 to-white p-6 text-center hover:shadow-card transition-all">

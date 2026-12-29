@@ -22,3 +22,9 @@ build
 
 # TypeScript build cache
 *.tsbuildinfo
+
+# Local backup files
+*.bak
+
+# Deployment and runtime logs
+*.log

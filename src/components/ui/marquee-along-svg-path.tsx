@@ -133,7 +133,7 @@ interface MarqueeItemProps {
   calculateZIndex: (offsetDistance: number) => number | undefined;
   cssVariableInterpolation: CSSVariableInterpolation[];
   itemRefs: React.MutableRefObject<Map<string, HTMLDivElement>>;
-  isHovered: React.MutableRefObject<boolean>;
+  isHoveredRef: React.MutableRefObject<boolean>;
 }
 
 function MarqueeItem({
@@ -151,7 +151,7 @@ function MarqueeItem({
   calculateZIndex,
   cssVariableInterpolation,
   itemRefs,
-  isHovered,
+  isHoveredRef,
 }: MarqueeItemProps) {
   const currentOffsetDistance = useMotionValue(0);
 
@@ -205,10 +205,10 @@ function MarqueeItem({
       }
       aria-hidden={repeatIndex > 0}
       onMouseEnter={() => {
-        isHovered.current = true;
+        isHoveredRef.current = true;
       }}
       onMouseLeave={() => {
-        isHovered.current = false;
+        isHoveredRef.current = false;
       }}
     >
       <CSSVariableLayers
@@ -308,7 +308,7 @@ export default function MarqueeAlongSvgPath({
   );
   
 
-  const isHovered = useRef(false);
+  const isHoveredRef = useRef(false);
 
   const itemRefs = useRef(
     new Map<string, HTMLDivElement>()
@@ -357,7 +357,7 @@ export default function MarqueeAlongSvgPath({
   useAnimationFrame((_, delta) => {
     const currentVelocity = effectiveVelocity.get();
 
-    if (isHovered.current && slowdownOnHover) {
+    if (isHoveredRef.current && slowdownOnHover) {
       velocity.set(baseVelocity * slowDownFactor);
     } else {
       velocity.set(baseVelocity);
@@ -399,7 +399,7 @@ export default function MarqueeAlongSvgPath({
                 cssVariableInterpolation
               }
               itemRefs={itemRefs}
-              isHovered={isHovered}
+              isHoveredRef={isHoveredRef}
             />
           );
         })

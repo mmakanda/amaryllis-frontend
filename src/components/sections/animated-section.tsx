@@ -16,7 +16,7 @@ export function AnimatedSection({
   delay = 0,
   direction = "up",
 }: AnimatedSectionProps) {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
+  const { ref } = useInView({ triggerOnce: true, threshold: 0.1 });
 
   const variants = {
     hidden: {
@@ -30,8 +30,8 @@ export function AnimatedSection({
   return (
     <motion.div
       ref={ref}
-      initial="hidden"
-      animate={inView ? "visible" : "hidden"}
+      initial={false}
+      animate="visible"
       variants={variants}
       transition={{ duration: 0.6, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
       className={className}

@@ -1,33 +1,34 @@
+import { Photo } from "@/components/sections/home-design";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Upload, FileSpreadsheet, Clock, CheckCircle2, Building2, Layers } from "lucide-react";
+import { ArrowRight, Upload, FileSpreadsheet, Clock, CheckCircle2, Building2, Layers } from "lucide-react";
 import { AnimatedSection } from "@/components/sections/animated-section";
 
 export const metadata: Metadata = {
-  title: "BOQ Generator — Construction AI | Amaryllis Success",
+  title: "AutoBOQ — Construction AI | Amaryllis Success",
   description:
-    "AI-powered Bill of Quantities generation from engineering drawings. Reduce BOQ preparation from 3 weeks to 2 days. Built for Zimbabwe construction standards.",
+    "AI-assisted Bill of Quantities generation from engineering drawings for construction teams.",
 };
 
 const CAPABILITIES = [
   { icon: Upload, title: "Drawing Upload", desc: "Upload PDF or image drawings — AI extracts dimensions, materials, and specifications automatically." },
   { icon: FileSpreadsheet, title: "Structured BOQ Output", desc: "Generates a complete BOQ with line items, quantities, unit rates, and totals." },
-  { icon: Clock, title: "Hours, Not Weeks", desc: "Reduce BOQ preparation from 3 weeks to 2 days — freeing your team for higher-value work." },
-  { icon: CheckCircle2, title: "78% Fewer Errors", desc: "AI extraction eliminates manual transcription errors that cause costly tender disputes." },
+  { icon: Clock, title: "Preparation support", desc: "Designed to reduce manual preparation work." },
+  { icon: CheckCircle2, title: "Review support", desc: "AI-assisted extraction requires professional verification before use." },
   { icon: Building2, title: "Zimbabwe Standards", desc: "Built to local construction standards — residential, commercial, and civil infrastructure." },
   { icon: Layers, title: "Excel & PDF Export", desc: "Export the generated BOQ directly to Excel for editing or PDF for submission." },
 ];
 
 const OUTCOMES = [
-  { stat: "85%", label: "Faster BOQ preparation" },
-  { stat: "78%", label: "Error rate reduction" },
-  { stat: "2 days", label: "From drawings to BOQ" },
-  { stat: "3 weeks", label: "Time saved per project" },
+  { stat: "PDF", label: "Drawing input" },
+  { stat: "AI", label: "Quantity extraction" },
+  { stat: "Excel", label: "Editable export" },
+  { stat: "PDF", label: "Document export" },
 ];
 
 const USE_CASES = [
   { role: "📐 Quantity Surveyors", desc: "Handle more projects simultaneously without sacrificing accuracy — let AI do the extraction." },
-  { role: "👷 Civil Engineers", desc: "Generate BOQs directly from your own drawings without QS dependency for every tender." },
+  { role: "👷 Civil Engineers", desc: "Generate BOQs directly from your own drawings for review by a qualified quantity surveyor." },
   { role: "🏗️ Construction Firms", desc: "Submit more competitive tenders faster with consistent, accurate pricing documents." },
   { role: "📊 Project Managers", desc: "Keep cost estimates current throughout the project lifecycle with quick BOQ revisions." },
   { role: "🏢 Developers", desc: "Get reliable cost estimates early in the design process to inform feasibility decisions." },
@@ -39,55 +40,60 @@ export default function BOQGeneratorPage() {
     <>
       {/* ── Hero ─────────────────────────────────────────── */}
       <section className="relative pt-32 pb-20 overflow-hidden"
-        style={{ background: "radial-gradient(ellipse at 20% 50%, rgba(217,119,6,0.08) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(123,47,190,0.06) 0%, transparent 55%), #ffffff" }}>
+        style={{ background: "radial-gradient(ellipse at 20% 50%, rgba(217,119,6,0.08) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(123,47,190,0.06) 0%, transparent 55%), #080811" }}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
             <AnimatedSection>
               <Link href="/products" className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-purple hover:underline mb-6">
                 ← All Products
               </Link>
               <div className="flex items-center gap-3 mb-4">
                 <span className="text-5xl">📋</span>
-                <span className="rounded-full bg-success/10 px-3 py-1 text-xs font-bold text-success">LIVE</span>
+                <span className="rounded-full bg-[#3c2d1b] px-3 py-1 text-xs font-semibold text-[#ffd18d]">Temporarily unavailable</span>
               </div>
               <p className="text-sm font-semibold uppercase tracking-widest text-[#D97706] mb-3">Construction AI</p>
               <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl xl:text-6xl mb-4">
-                BOQ Generator
+                AutoBOQ
               </h1>
               <p className="text-xl font-semibold italic mb-4" style={{ color: "#D97706" }}>
-                From engineering drawings to BOQ — in hours, not weeks.
+                From engineering drawings to a structured BOQ.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-lg">
                 Upload engineering drawings and get a structured Bill of Quantities
-                automatically. Reduces preparation time by 85% and error rate by 78%.
+                automatically. Use AI-assisted extraction and review quantities and rates before submission.
                 Built for Zimbabwe construction standards.
               </p>
               <div className="flex flex-wrap gap-4">
-                <a
-                  href="https://boq.amaryllissuccess.co.zw/auth/login"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-base font-semibold text-white shadow-md transition-all hover:scale-105"
-                  style={{ background: "linear-gradient(135deg,#D97706 0%,#F59E0B 100%)" }}
-                >
-                  Try BOQ Generator <ExternalLink className="h-4 w-4" />
-                </a>
+
                 <Link
-                  href="/contact"
+                  href="/contact?subject=AutoBOQ%20Demo"
                   className="inline-flex items-center gap-2 rounded-xl border-2 px-7 py-3.5 text-base font-semibold transition-all hover:bg-amber-50"
                   style={{ borderColor: "#D97706", color: "#D97706" }}
                 >
-                  Request a Demo <ArrowRight className="h-4 w-4" />
+                  Enquire about AutoBOQ <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </AnimatedSection>
 
             {/* Right — process + outcomes */}
-            <AnimatedSection delay={0.2} direction="left" className="hidden lg:block">
+            <AnimatedSection delay={0.2} direction="left" className="min-w-0 space-y-5">
+              <Photo
+                name="autoboq"
+                alt="Illustration of digital quantity surveying"
+                priority
+                className="mb-5"
+              />
+              <details className="rounded-2xl border border-white/15 bg-[#18151f] p-5">
+                <summary className="cursor-pointer text-sm font-semibold text-[#d8a5f1]">
+                  View illustrative example
+                </summary>
+                <div className="mt-5">
+
+
               <div className="relative">
                 <div className="absolute -top-4 -right-4 h-full w-full rounded-3xl border border-amber-200 bg-amber-50/50" />
                 <div className="relative rounded-3xl border border-border bg-white shadow-card p-8">
-                  <p className="text-xs font-bold uppercase tracking-widest text-[#D97706] mb-4">Proven Results</p>
+                  <p className="text-xs font-bold uppercase tracking-widest text-[#D97706] mb-4">Example workflow</p>
                   <div className="grid grid-cols-2 gap-4 mb-6">
                     {OUTCOMES.map((o) => (
                       <div key={o.label} className="rounded-2xl bg-amber-50 border border-amber-100 p-4 text-center">
@@ -104,7 +110,10 @@ export default function BOQGeneratorPage() {
                   </div>
                 </div>
               </div>
-            </AnimatedSection>
+
+                </div>
+              </details>
+</AnimatedSection>
           </div>
         </div>
       </section>
@@ -158,26 +167,18 @@ export default function BOQGeneratorPage() {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
           <AnimatedSection>
             <h2 className="text-3xl font-extrabold text-white sm:text-4xl mb-4">
-              Stop spending weeks on BOQs.
+              Plan your next project with AutoBOQ.
             </h2>
             <p className="text-white/80 text-lg mb-8">
-              Try the BOQ Generator or request a demo for your team.
+              AutoBOQ is temporarily unavailable. Contact our team to enquire about future access.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <a
-                href="https://boq.amaryllissuccess.co.zw/auth/login"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-xl bg-white px-8 py-3.5 text-base font-semibold shadow-md hover:shadow-lg hover:scale-105 transition-all inline-flex items-center gap-2"
-                style={{ color: "#D97706" }}
-              >
-                Try BOQ Generator <ExternalLink className="h-4 w-4" />
-              </a>
+
               <Link
-                href="/contact"
+                href="/contact?subject=AutoBOQ%20Demo"
                 className="rounded-xl border-2 border-white/50 px-8 py-3.5 text-base font-semibold text-white hover:bg-white/10 transition-colors"
               >
-                Request a Demo
+                Enquire about AutoBOQ
               </Link>
             </div>
           </AnimatedSection>

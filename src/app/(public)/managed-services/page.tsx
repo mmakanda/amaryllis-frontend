@@ -1,3 +1,4 @@
+import { Photo } from "@/components/sections/home-design";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Check, ArrowRight } from "lucide-react";
@@ -72,17 +73,24 @@ export default function ManagedServicesPage() {
   return (
     <>
       {/* Hero */}
-      <section className="pt-28 pb-16 bg-hero-mesh">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+      <section className="relative isolate overflow-hidden bg-[#101522] pb-16 pt-28 text-white lg:pb-20 lg:pt-32">
+        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-5 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8 xl:px-10">
+          <div className="min-w-0">
           <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-brand-orange">Managed Services</p>
           <h1 className="mb-4 text-4xl font-extrabold sm:text-5xl">
             Packaged Solutions for{" "}
             <span className="text-flame">Every Scale</span>
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-[#d3d0dc] max-w-xl">
             Choose a managed services tier that fits your business today — and scales with you tomorrow.
             All packages are fully customisable.
           </p>
+        </div>
+          <Photo
+            name="managed-services"
+            alt="Illustration of IT infrastructure monitoring"
+            priority
+          />
         </div>
       </section>
 
