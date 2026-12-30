@@ -26,14 +26,14 @@ export default async function Inbox() {
     <section><h2 className="text-xl font-semibold mb-4">Contact enquiries</h2>
       {contacts===null ? <p role="alert">Unable to load enquiries.</p> : (contacts as Contact[]).length===0?<p>No enquiries.</p>:
       <div className="space-y-3">{(contacts as Contact[]).map(c=><article key={c.id} className="rounded-xl border border-white/10 bg-white/5 p-4">
-        <h3 className="font-bold">{c.subject}</h3><p className="text-sm text-white/70">{c.name} · {c.email} · {new Date(c.created_at).toLocaleString()}</p>
+        <h3 className="font-bold">{c.subject}</h3><p className="text-sm text-white/70">{c.name} · {c.email} · {new Date(c.created_at).toLocaleString("en-GB", { timeZone: "Africa/Harare", hour12: false })}</p>
         <p className="whitespace-pre-wrap break-words mt-2">{c.message}</p>
       </article>)}</div>}
     </section>
     <section><h2 className="text-xl font-semibold mb-4">Waitlist registrations</h2>
       {registrations===null?<p role="alert">Unable to load registrations.</p>:(registrations as Registration[]).length===0?<p>No registrations.</p>:
       <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr>{["Product","Segment","Email","Date"].map(h=><th key={h} className="p-2">{h}</th>)}</tr></thead>
-      <tbody>{(registrations as Registration[]).map(r=><tr key={r.id} className="border-t border-white/10"><td className="p-2">{r.product}</td><td className="p-2">{r.segment}</td><td className="p-2">{r.email}</td><td className="p-2">{new Date(r.created_at).toLocaleString()}</td></tr>)}</tbody></table></div>}
+      <tbody>{(registrations as Registration[]).map(r=><tr key={r.id} className="border-t border-white/10"><td className="p-2">{r.product}</td><td className="p-2">{r.segment}</td><td className="p-2">{r.email}</td><td className="p-2">{new Date(r.created_at).toLocaleString("en-GB", { timeZone: "Africa/Harare", hour12: false })}</td></tr>)}</tbody></table></div>}
     </section>
   </main>;
 }

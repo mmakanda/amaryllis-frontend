@@ -122,7 +122,7 @@ export default function OperationsPanel() {
         {loading ? "Refreshing..." : "Refresh"}
       </button>
     </div>
-    <p role="status" className="text-sm text-white/65">{error || (updated ? `Updated ${new Date(updated).toLocaleString()}` : "Loading telemetry…")}</p>
+    <p role="status" className="text-sm text-white/65">{error || (updated ? `Updated ${new Date(updated).toLocaleString("en-GB", { timeZone: "Africa/Harare", hour12: false })}` : "Loading telemetry…")}</p>
     <section><h2 className="text-xl font-semibold mb-3">Service checks</h2>
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {services.map(service=>{
@@ -159,7 +159,7 @@ export default function OperationsPanel() {
         return <article key={service} className="rounded-xl border border-white/10 bg-white/5 p-4">
           <h3 className="font-semibold break-words">{serviceLabels[service] ?? service.replaceAll("_"," ")}</h3>
           <p className={(paused || economy || stale || slow || p?.outcome==="rate_limited")?"text-amber-300":p?.outcome==="success"?"text-green-300":"text-red-300"}>{label}</p>
-          <p className="text-sm text-white/60">{paused ? "Monitoring paused by operator." : economy && !p ? "No continuous checks scheduled." : p? `${new Date(p.at).toLocaleString()}${p.latency_ms == null ? "" : ` · ${p.latency_ms} ms`}`:"No data yet"}</p>
+          <p className="text-sm text-white/60">{paused ? "Monitoring paused by operator." : economy && !p ? "No continuous checks scheduled." : p? `${new Date(p.at).toLocaleString("en-GB", { timeZone: "Africa/Harare", hour12: false })}${p.latency_ms == null ? "" : ` · ${p.latency_ms} ms`}`:"No data yet"}</p>
         </article>;
       })}
     </div><p className="text-sm mt-3 text-white/60">Reachability checks are not authenticated product assurance. Freshness thresholds depend on the monitoring schedule for each service.</p></section>
@@ -183,7 +183,7 @@ export default function OperationsPanel() {
     <section><h2 className="text-xl font-semibold mb-3">Recent activity and audit metadata</h2>
       <div className="overflow-x-auto rounded-xl border border-white/10"><table className="w-full text-left text-sm">
         <thead className="bg-white/10"><tr>{["Time","Service","Action","Outcome","Status","Request ID","Actor / resource"].map(h=><th key={h} className="p-3">{h}</th>)}</tr></thead>
-        <tbody>{data?.events.map((e,i)=><tr key={i} className="border-t border-white/10"><td className="p-3 whitespace-nowrap">{new Date(e.at).toLocaleString()}</td><td className="p-3">{e.service}</td><td className="p-3">{e.action}</td><td className={`p-3 ${e.outcome==="failed"?"text-red-300":e.outcome==="success"?"text-green-300":"text-amber-300"}`}>{e.outcome}</td><td className="p-3">{e.status_code??"—"}</td><td className="p-3 text-xs">{e.request_id??"—"}</td><td className="p-3 text-xs">{e.actor_id??"—"} / {e.resource_id??"—"}</td></tr>)}</tbody>
+        <tbody>{data?.events.map((e,i)=><tr key={i} className="border-t border-white/10"><td className="p-3 whitespace-nowrap">{new Date(e.at).toLocaleString("en-GB", { timeZone: "Africa/Harare", hour12: false })}</td><td className="p-3">{e.service}</td><td className="p-3">{e.action}</td><td className={`p-3 ${e.outcome==="failed"?"text-red-300":e.outcome==="success"?"text-green-300":"text-amber-300"}`}>{e.outcome}</td><td className="p-3">{e.status_code??"—"}</td><td className="p-3 text-xs">{e.request_id??"—"}</td><td className="p-3 text-xs">{e.actor_id??"—"} / {e.resource_id??"—"}</td></tr>)}</tbody>
       </table>{!data?.events.length && <p className="p-4 text-white/60">No events available.</p>}</div>
     </section>
   </div>;
